@@ -42,3 +42,100 @@ source venv/bin/activate && set -a && source api/.env.test && set +a && python -
 # Backend scripts
 source venv/bin/activate && set -a && source api/.env && set +a && python -m scripts.dump_docs_openapi
 ```
+
+---
+
+# Agent Log Mechanism
+
+This fork tracks its own bug-fixing and feature-enhancement work using a
+round-based agent log, kept under `agent/`. This is local to our branches and is
+layered on top of the upstream Dograh project; it does not change how upstream
+code is organized.
+
+## Agent Records Layout
+
+```text
+agent/           # Development round records for this fork's own work
+  logs/          # Round logs grouped by date
+    YYYY-MM-DD/  # Log directories for a specific date
+      Round-NNNN/# Files for a specific development round
+  plans/         # Design and implementation plans grouped by date
+    YYYY-MM-DD/  # Plan files for a specific date
+  reviews/       # Review reports grouped by date
+    YYYY-MM-DD/  # Review report files for a specific date
+```
+
+## Round Workflow
+
+Development is organized by rounds instead of issues.
+
+- Round numbers use four digits, for example `0001`.
+- Round directories are named `Round-NNNN`.
+- Round logs live under `agent/logs/YYYY-MM-DD/`.
+- A round directory path looks like `agent/logs/YYYY-MM-DD/Round-NNNN/`.
+- For historical rounds, the date directory is the earliest git commit date touching that round directory.
+- For a newly created next round directory that does not have git history yet, place it under the current UTC date.
+
+Each round directory may contain:
+
+- `session.md`: prompt log and assistant conversation summary for the round
+- `summary.md`: work summary and notes for future reference
+- Other files relevant to that round
+
+Historical migrated rounds may contain only `summary.md` when no session log exists.
+
+Plans are stored under `agent/plans/YYYY-MM-DD/`. Keep the filename convention `YYMMDD-HHMMSS-<topic>.md` inside each date directory.
+
+Review reports are stored under `agent/reviews/YYYY-MM-DD/`. Keep the filename convention `YYMMDD-HHMMSS-<topic>.md` inside each date directory.
+
+## Plan Conventions
+
+- Use `agent/plans/YYYY-MM-DD/` for implementation plans.
+- Keep the filename convention: `YYMMDD-HHMMSS-<topic>.md`.
+- When backfilling or renaming older files that do not have a known time, use `000000` for the time portion.
+- Plans should describe concrete implementation steps, affected files, and verification commands.
+- Update an existing plan when the design changes during review instead of creating ad hoc duplicate plan files unless explicitly asked.
+- Treat plans as durable project records, not transient scratch notes.
+
+## Review Conventions
+
+- Use `agent/reviews/YYYY-MM-DD/` for review reports.
+- Keep the filename convention: `YYMMDD-HHMMSS-<topic>.md`.
+- When backfilling or renaming older files that do not have a known time, use `000000` for the time portion.
+- Do not create or modify files under `agent/reviews/` unless explicitly asked.
+- When asked to review or simplify code, default to producing a review report first and do not modify code unless explicitly asked.
+- The common plan review loop is:
+  1. Write the review report without modifying the plan.
+  2. Update the plan in response to the report.
+  3. Append a response summary to the review report.
+  4. If another reviewer follows up, append verification notes to the same report until the plan is locked down.
+- Keep review reports focused on strengths, issues with severity, and design considerations.
+
+## Commit Workflow
+
+When asked to commit a round without additional instructions:
+
+1. Update the current round directory.
+2. Append the assistant summary for that round to `session.md`.
+3. Update `summary.md` and any other relevant round files.
+4. Commit locally with a concise message that is shorter than `summary.md`:
+   - First line: `[Round NNNN] <short summary>`
+   - Optional additional lines: concise supporting details
+   - Total commit message length: typically 1 to 10 lines
+5. Create the next round directory at `agent/logs/YYYY-MM-DD/Round-NNNN/` using the current UTC date and add an empty `session.md`.
+
+## Git Workflow
+
+- **Fork remote**: `origin` → `git@github.com:deepera/dograh.git` — our fork. Push our own branches here.
+- **Upstream remote**: `upstream` → `https://github.com/dograh-hq/dograh.git` — the upstream OSS project (add it when syncing is needed). Treat upstream as read-only; never push to it.
+- Maintain our own branches for bug fixing and feature enhancement (e.g. `shuwa-main` as the integration branch, with topic branches off it).
+- Commit rounds to the currently checked-out branch. Do not create a branch per round.
+- Do not push unless explicitly asked; when pushing, push to `origin` (the fork), never to `upstream`.
+- Do not amend commits unless explicitly asked.
+
+## Development Conventions (agent log)
+
+- Keep the agent log focused on our fork's own changes.
+- Do not create or modify files under `agent/reviews/` unless explicitly asked.
+- When asked to review or simplify code, default to producing a review report first and do not modify code unless explicitly asked.
+- Treat plans and review reports as durable project records, not transient scratch notes.
