@@ -837,6 +837,21 @@ export function ServiceConfigurationForm({
                 if (field === "voice") {
                     return VOICE_DISPLAY_NAMES[value] || value.charAt(0).toUpperCase() + value.slice(1);
                 }
+                if (field === "reasoning_effort") {
+                    // "auto" (omit the param) and "none" (explicitly no reasoning) are
+                    // different behaviours and must read differently.
+                    const labels: Record<string, string> = {
+                        auto: "Auto (model default)",
+                        none: "None (no reasoning)",
+                    };
+                    return labels[value] || value.charAt(0).toUpperCase() + value.slice(1);
+                }
+                if (field === "verbosity") {
+                    const labels: Record<string, string> = {
+                        auto: "Auto (model default)",
+                    };
+                    return labels[value] || value.charAt(0).toUpperCase() + value.slice(1);
+                }
                 return value;
             };
 
