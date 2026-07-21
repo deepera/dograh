@@ -411,6 +411,28 @@ class OpenAILLMService(BaseLLMConfiguration):
         default="https://api.openai.com/v1",
         description="Override only if using an OpenAI-compatible API (e.g. local LLM, proxy).",
     )
+    reasoning_effort: str = Field(
+        default="auto",
+        description=(
+            "Reasoning effort for OpenAI reasoning models (gpt-5.x). "
+            "'auto' (default) omits the parameter so the model uses its own default; "
+            "this is the safe choice because gpt-5.4-mini rejects a non-'none' "
+            "reasoning_effort when the request also carries function tools (which "
+            "voice agents always do). Use 'none' for lowest latency on gpt-5.4-mini. "
+            "Ignored for non-reasoning models."
+        ),
+        json_schema_extra={
+            "enum": ["auto", "minimal", "none", "low", "medium", "high", "xhigh"]
+        },
+    )
+    verbosity: str = Field(
+        default="low",
+        description=(
+            "Output verbosity for OpenAI reasoning models (gpt-5.x). "
+            "'auto' omits it. Ignored for non-reasoning models."
+        ),
+        json_schema_extra={"enum": ["auto", "low", "medium", "high"]},
+    )
 
 
 @register_llm

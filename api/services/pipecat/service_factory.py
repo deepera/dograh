@@ -932,6 +932,11 @@ def _migrate_deprecated_google_model(model: str) -> str:
     return model
 
 
+def _is_openai_reasoning_model(model: str) -> bool:
+    """OpenAI reasoning models accept reasoning_effort/verbosity (gpt-5.x today)."""
+    return bool(model) and "gpt-5" in model
+
+
 @_report_service_factory_failures(ErrorSource.LLM, provider_argument=0)
 def create_llm_service_from_provider(
     provider: str,
@@ -950,6 +955,8 @@ def create_llm_service_from_provider(
     temperature: float | None = None,
     bill_to: str | None = None,
     usage_context: str | None = None,
+    reasoning_effort: str | None = None,
+    verbosity: str | None = None,
 ):
     """Create an LLM service from explicit provider/model/api_key.
 
@@ -969,13 +976,18 @@ def create_llm_service_from_provider(
         if base_url:
             _validate_runtime_service_url(base_url, "base_url")
             kwargs["base_url"] = base_url
-        if "gpt-5" in model:
+        if _is_openai_reasoning_model(model):
+            # Reasoning models (gpt-5.x) accept reasoning_effort/verbosity via `extra`.
+            # Only forward values the user configured; "auto" (or unset) omits the key
+            # so the model uses its own default instead of an unsupported literal.
+            extra = {}
+            if reasoning_effort and reasoning_effort != "auto":
+                extra["reasoning_effort"] = reasoning_effort
+            if verbosity and verbosity != "auto":
+                extra["verbosity"] = verbosity
             return OpenAILLMService(
                 api_key=api_key,
-                settings=OpenAILLMSettings(
-                    model=model,
-                    extra={"reasoning_effort": "minimal", "verbosity": "low"},
-                ),
+                settings=OpenAILLMSettings(model=model, extra=extra),
                 **kwargs,
             )
         return OpenAILLMService(
@@ -1294,6 +1306,8 @@ def create_llm_service(
         ServiceProviders.ATLASCLOUD.value,
     ):
         kwargs["base_url"] = user_config.llm.base_url
+        kwargs["reasoning_effort"] = getattr(user_config.llm, "reasoning_effort", None)
+        kwargs["verbosity"] = getattr(user_config.llm, "verbosity", None)
     elif provider == ServiceProviders.OPENROUTER.value:
         kwargs["base_url"] = user_config.llm.base_url
     elif provider == ServiceProviders.AZURE.value:
