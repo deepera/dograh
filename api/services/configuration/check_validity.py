@@ -5,6 +5,7 @@ import httpx
 import openai
 from deepgram import DeepgramClient
 from groq import Groq
+from loguru import logger
 
 # try:
 #     from pyneuphonic import Neuphonic
@@ -15,6 +16,7 @@ from api.schemas.ai_model_configuration import (
 )
 from api.services.configuration.registry import ServiceConfig, ServiceProviders
 from api.services.mps_service_key_client import mps_service_key_client
+from api.services.pipecat.minimax_text import parse_pronunciation_dict
 from api.utils.url_security import validate_user_configured_service_url
 
 AuthContext = TypedDict(
@@ -196,16 +198,37 @@ class UserConfigurationValidator:
                 return [{"model": service_name, "message": str(e)}]
             return []
 
-        # MiniMax TTS requires a group_id alongside the API key.
-        # LLM configs don't expose group_id, so only check when the field exists.
+        # MiniMax TTS configuration checks. LLM configs don't expose these fields, so only
+        # run when they exist.
         if provider == ServiceProviders.MINIMAX.value and hasattr(
             service_config, "group_id"
         ):
-            if not getattr(service_config, "group_id", None):
+            # Only the mainland endpoint wants a group id; the international one rejects
+            # the parameter outright ("1004 token not match group").
+            host = urlparse(getattr(service_config, "base_url", "") or "").netloc
+            if host.endswith(("minimaxi.chat", "minimaxi.com")) and not getattr(
+                service_config, "group_id", None
+            ):
                 return [
                     {
                         "model": service_name,
                         "message": "group_id is required for MiniMax TTS",
+                    }
+                ]
+
+            # A dropped dictionary line is indistinguishable from a dictionary that does
+            # not work, so name it here rather than ignoring it at synthesis.
+            _, rejected = parse_pronunciation_dict(
+                getattr(service_config, "pronunciation_dict", "") or ""
+            )
+            if rejected:
+                return [
+                    {
+                        "model": service_name,
+                        "message": (
+                            "pronunciation_dict line is missing a '/' separator: "
+                            f"{rejected[0]!r}"
+                        ),
                     }
                 ]
 
@@ -242,6 +265,7 @@ class UserConfigurationValidator:
             ServiceProviders.OPENAI.value,
             ServiceProviders.ANTHROPIC.value,
             ServiceProviders.ATLASCLOUD.value,
+            ServiceProviders.MINIMAX.value,
             ServiceProviders.OPENAI_REALTIME.value,
         ):
             return validator(provider, api_key, service_config)
@@ -548,7 +572,68 @@ class UserConfigurationValidator:
     def _check_rime_api_key(self, model: str, api_key: str) -> bool:
         return True
 
-    def _check_minimax_api_key(self, model: str, api_key: str) -> bool:
+    def _check_minimax_api_key(
+        self, model: str, api_key: str, service_config: Optional[ServiceConfig] = None
+    ) -> bool:
+        # One short synthesis covers key, endpoint, group id and voice together. MiniMax
+        # answers HTTP 200 and puts the verdict in `base_resp`, so the status code proves
+        # nothing on its own.
+        base_url = (
+            getattr(service_config, "base_url", None) if service_config else None
+        ) or "https://api.minimax.io/v1/t2a_v2"
+        group_id = (
+            getattr(service_config, "group_id", None) if service_config else None
+        ) or ""
+        url = f"{base_url}?GroupId={group_id}" if group_id else base_url
+        voice = (
+            getattr(service_config, "voice", None) if service_config else None
+        ) or "English_Graceful_Lady"
+        payload = {
+            "model": getattr(service_config, "model", None) or "speech-2.8-hd",
+            "text": ".",
+            "stream": False,
+            "voice_setting": {"voice_id": voice, "speed": 1.0, "vol": 1.0, "pitch": 0},
+            "audio_setting": {
+                "bitrate": 128000,
+                "format": "pcm",
+                "channel": 1,
+                "sample_rate": 8000,
+            },
+        }
+        try:
+            response = httpx.post(
+                url,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=10.0,
+            )
+        except httpx.RequestError:
+            raise ValueError(
+                f"Could not connect to the MiniMax API at {base_url}. Please check your "
+                "network connection and that the base_url is correct, then try again."
+            )
+        try:
+            base_resp = response.json().get("base_resp", {})
+        except ValueError:
+            base_resp = {}
+        status = base_resp.get("status_code")
+        if status == 0:
+            return True
+        # Reject only what the operator can fix here. Quota, transient upstream failures
+        # and codes we don't recognise are accepted rather than blocking a save.
+        if status in (1004, 2013):
+            raise ValueError(
+                f"MiniMax rejected the configuration ({status}): "
+                f"{base_resp.get('status_msg', 'unknown error')}. Check the API key, "
+                "the endpoint, and whether this endpoint expects a group_id."
+            )
+        logger.warning(
+            f"MiniMax key check inconclusive (HTTP {response.status_code}, base_resp={base_resp}); "
+            "accepting the configuration"
+        )
         return True
 
     def _check_smallest_api_key(self, model: str, api_key: str) -> bool:

@@ -1492,7 +1492,34 @@ class MiniMaxTTSConfiguration(BaseTTSConfiguration):
         default=1.0, ge=0.5, le=2.0, description="Speech speed (0.5 to 2.0)."
     )
     group_id: str = Field(
-        description="MiniMax Group ID (found in your MiniMax dashboard under Account → Group).",
+        default="",
+        description=(
+            "MiniMax Group ID (dashboard → Account → Group). Leave blank for the "
+            "international endpoint (api.minimax.io), which binds the group to the API "
+            "key and rejects a GroupId parameter. Required only for the mainland "
+            "endpoint (api.minimaxi.*)."
+        ),
+    )
+    language_boost: str = Field(
+        default="",
+        description=(
+            "Language hint for MiniMax's text frontend. Without it, Japanese counter "
+            "expressions such as 11玉 are misread. Case-sensitive: 'Japanese', not "
+            "'japanese'. Blank uses the provider default."
+        ),
+        json_schema_extra={
+            "examples": ["Japanese", "English", "Chinese", "auto"],
+            "allow_custom_input": True,
+        },
+    )
+    pronunciation_dict: str = Field(
+        default="",
+        description=(
+            "Pronunciation overrides, one 表記/読み pair per line (e.g. 11玉/juuichitama). "
+            "Readings must be romaji — MiniMax accepts kana without complaint and then "
+            "reads it wrongly."
+        ),
+        json_schema_extra={"multiline": True},
     )
 
 
