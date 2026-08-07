@@ -135,22 +135,31 @@ When asked to commit a round without additional instructions:
 
 ### The `pipecat` submodule
 
-`.gitmodules` clones it from `https://github.com/dograh-hq/pipecat.git`, which we cannot
-push to. Our fork is `git@github.com:deepera/pipecat.git`, set as the **push** URL only, so
-`pipecat` fetches upstream bumps and pushes our own commits:
+We carry patches to pipecat, so `.gitmodules` points at **our fork**,
+`git@github.com:deepera/pipecat.git`, on branch `shuwa/minimax-japanese`. Inside the
+submodule, `origin` is the fork (fetch and push) and `upstream` is the read-only
+`dograh-hq` repository that bumps come from:
 
 ```bash
-git -C pipecat remote set-url --push origin git@github.com:deepera/pipecat.git
+git -C pipecat remote add upstream https://github.com/dograh-hq/pipecat.git
+git -C pipecat remote set-url --push upstream DISABLE
 ```
 
-That setting lives in `.git/modules/pipecat/config` and is **not** cloned — re-run it in
-every fresh checkout.
+Remotes live in `.git/modules/pipecat/config` and are **not** cloned, so re-add `upstream`
+in every fresh checkout. (`git submodule sync` resets `origin` to the `.gitmodules` URL —
+it will not touch `upstream`.)
+
+**Cloning now needs access to the fork.** The submodule moved from public HTTPS to private
+SSH when the URL changed, so `git clone --recurse-submodules` of this repository — or of the
+workspace superproject, which reaches pipecat through it — requires a GitHub account with
+access to `deepera/pipecat` and a working SSH key. It used to work for anyone.
 
 Pushing this repository never pushes submodule content: the superproject records only a
 commit SHA. A pipecat commit must be pushed to the fork **before** the SHA referencing it is
-committed here, or clones break with `reference is not a tree`. And once a fork-only commit
-is recorded, `.gitmodules` must switch to the fork URL as well, since a fresh clone would
-otherwise fetch from `dograh-hq` and not find it.
+committed here, or clones break with `reference is not a tree`. The recorded commit is
+authoritative; the `branch` key in `.gitmodules` is provenance only, and
+`git submodule update --remote` (which would move the pin to the branch tip) is not part of
+any workflow here.
 
 Prefer not to patch pipecat at all — carrying a patch means rebasing it onto every upstream
 bump. See `agent/plans/2026-08-07/Round-0002/00-requirements-anthropic-llm.md` (I5) for a
