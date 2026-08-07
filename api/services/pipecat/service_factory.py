@@ -22,6 +22,10 @@ from api.services.configuration.registry import ServiceProviders
 from api.services.pipecat.gemini_json_schema_adapter import (
     DograhGeminiJSONSchemaAdapter,
 )
+from api.services.pipecat.minimax_text import (
+    normalize_language_boost,
+    parse_pronunciation_dict,
+)
 from api.services.pipecat.minimax_tts import MiniMaxOwnedSessionTTSService
 from api.utils.url_security import validate_user_configured_service_url
 from pipecat.services.assemblyai.stt import AssemblyAISTTService, AssemblyAISTTSettings
@@ -797,12 +801,9 @@ def create_tts_service(
             silence_time_s=1.0,
         )
     elif user_config.tts.provider == ServiceProviders.MINIMAX.value:
-        group_id = getattr(user_config.tts, "group_id", None)
-        if not group_id:
-            raise HTTPException(
-                status_code=400,
-                detail="MiniMax TTS requires a group_id. Configure it in your TTS settings.",
-            )
+        # Blank is the correct value for the international endpoint, which rejects a
+        # GroupId parameter; the mainland endpoint is checked at save time instead.
+        group_id = getattr(user_config.tts, "group_id", None) or ""
         voice = getattr(user_config.tts, "voice", None) or "English_Graceful_Lady"
         speed = getattr(user_config.tts, "speed", None) or 1.0
 
@@ -816,6 +817,17 @@ def create_tts_service(
             base_url = f"{base_url}/t2a_v2"
         _validate_runtime_service_url(base_url, "base_url")
 
+        entries, rejected = parse_pronunciation_dict(
+            getattr(user_config.tts, "pronunciation_dict", "") or ""
+        )
+        for line in rejected:
+            logger.warning(
+                f"MiniMax pronunciation dictionary: ignoring line without a separator: {line!r}"
+            )
+        language_boost = normalize_language_boost(
+            getattr(user_config.tts, "language_boost", "") or ""
+        )
+
         session = aiohttp.ClientSession()
         return MiniMaxOwnedSessionTTSService(
             api_key=user_config.tts.api_key,
@@ -826,6 +838,8 @@ def create_tts_service(
                 model=user_config.tts.model,
                 voice=voice,
                 speed=speed,
+                language_boost=language_boost or None,
+                pronunciation_dict=entries or None,
             ),
             text_filters=[xml_function_tag_filter],
             skip_aggregator_types=["recording_router", "recording"],
