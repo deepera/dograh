@@ -79,6 +79,7 @@ class ServiceType(Enum):
 
 class ServiceProviders(str, Enum):
     OPENAI = "openai"
+    ANTHROPIC = "anthropic"
     ATLASCLOUD = "atlascloud"
     DEEPGRAM = "deepgram"
     GROQ = "groq"
@@ -118,6 +119,7 @@ class ServiceProviders(str, Enum):
 class BaseServiceConfiguration(BaseModel):
     provider: Literal[
         ServiceProviders.OPENAI,
+        ServiceProviders.ANTHROPIC,
         ServiceProviders.ATLASCLOUD,
         ServiceProviders.DEEPGRAM,
         ServiceProviders.GROQ,
@@ -309,6 +311,7 @@ def provider_model_config(
 
 # Suggested models for each provider (used for UI dropdown)
 OPENAI_PROVIDER_MODEL_CONFIG = provider_model_config("OpenAI")
+ANTHROPIC_PROVIDER_MODEL_CONFIG = provider_model_config("Anthropic")
 ATLASCLOUD_PROVIDER_MODEL_CONFIG = provider_model_config(
     "Atlas Cloud",
     description="Atlas Cloud OpenAI-compatible LLM API.",
@@ -464,6 +467,35 @@ class OpenAILLMService(BaseLLMConfiguration):
             "'auto' omits it. Ignored for non-reasoning models."
         ),
         json_schema_extra={"enum": ["auto", "low", "medium", "high"]},
+    )
+
+
+ANTHROPIC_MODELS = [
+    "claude-haiku-4-5",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "claude-opus-4-8",
+    "claude-opus-4-7",
+]
+
+
+@register_llm
+class AnthropicLLMService(BaseLLMConfiguration):
+    model_config = ANTHROPIC_PROVIDER_MODEL_CONFIG
+    provider: Literal[ServiceProviders.ANTHROPIC] = ServiceProviders.ANTHROPIC
+    model: str = Field(
+        default="claude-opus-5",
+        description=(
+            "Anthropic model to use. Latency to first token differs sharply between "
+            "tiers: claude-haiku-4-5 is the fastest and suits high-volume voice flows, "
+            "claude-opus-5 is the strongest. Aliases track the newest snapshot; pin a "
+            "dated id to freeze behaviour."
+        ),
+        json_schema_extra={"examples": ANTHROPIC_MODELS, "allow_custom_input": True},
+    )
+    base_url: str = Field(
+        default="https://api.anthropic.com",
+        description="Override only if using an Anthropic-compatible API (e.g. proxy).",
     )
 
 
@@ -1115,6 +1147,7 @@ REALTIME_PROVIDERS = {
 LLMConfig = Annotated[
     Union[
         OpenAILLMService,
+        AnthropicLLMService,
         AtlasCloudLLMService,
         GoogleVertexLLMConfiguration,
         GroqLLMService,
