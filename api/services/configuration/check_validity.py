@@ -1,4 +1,5 @@
 from typing import Optional, TypedDict
+from urllib.parse import urlparse
 
 import httpx
 import openai
@@ -37,6 +38,7 @@ class UserConfigurationValidator:
         self._dograh_service_key_validation_cache: dict[str, bool] = {}
         self._validator_map = {
             ServiceProviders.OPENAI.value: self._check_openai_api_key,
+            ServiceProviders.ANTHROPIC.value: self._check_anthropic_api_key,
             ServiceProviders.ATLASCLOUD.value: self._check_openai_api_key,
             ServiceProviders.DEEPGRAM.value: self._check_deepgram_api_key,
             ServiceProviders.GROQ.value: self._check_groq_api_key,
@@ -234,6 +236,7 @@ class UserConfigurationValidator:
 
         if provider in (
             ServiceProviders.OPENAI.value,
+            ServiceProviders.ANTHROPIC.value,
             ServiceProviders.ATLASCLOUD.value,
             ServiceProviders.OPENAI_REALTIME.value,
         ):
@@ -298,6 +301,54 @@ class UserConfigurationValidator:
             raise ValueError(
                 f"Failed to validate the {provider_name} API key. Please try again later."
             )
+
+    def _check_anthropic_api_key(
+        self, model: str, api_key: str, service_config: Optional[ServiceConfig] = None
+    ) -> bool:
+        base_url = (
+            getattr(service_config, "base_url", None) if service_config else None
+        ) or "https://api.anthropic.com"
+        custom = urlparse(base_url).netloc != "api.anthropic.com"
+        try:
+            response = httpx.get(
+                f"{base_url.rstrip('/')}/v1/models",
+                headers={"x-api-key": api_key, "anthropic-version": "2023-06-01"},
+                timeout=10.0,
+            )
+        except httpx.RequestError:
+            raise ValueError(
+                f"Could not connect to the Anthropic API at {base_url}. Please check "
+                "your network connection and that the base_url is correct, then try again."
+            )
+        if response.status_code in (401, 403):
+            raise ValueError(
+                f"Invalid Anthropic API key. The key was rejected by the API at {base_url}. "
+                "Please check that your API key is correct and has not been revoked. "
+                "You can verify your keys at https://console.anthropic.com/settings/keys."
+            )
+        if response.status_code == 200:
+            # A 200 is not proof on its own: Anthropic-compatible gateways have been seen
+            # returning 200 with an error body for unimplemented routes. Require the
+            # response to actually look like a model list.
+            try:
+                if isinstance(response.json().get("data"), list):
+                    return True
+            except ValueError:
+                pass
+            if not custom:
+                raise ValueError(
+                    "The Anthropic API returned an unexpected response while validating "
+                    "the API key. Please try again later."
+                )
+        # A non-default endpoint that answers without rejecting the key is accepted:
+        # gateways often implement /v1/messages only, and failing the save would block a
+        # working configuration.
+        if custom:
+            return True
+        raise ValueError(
+            f"The Anthropic API returned {response.status_code} while validating the API "
+            "key. Please try again later."
+        )
 
     def _check_deepgram_api_key(self, model: str, api_key: str) -> bool:
         try:
