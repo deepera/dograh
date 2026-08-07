@@ -133,6 +133,29 @@ When asked to commit a round without additional instructions:
 - Do not push unless explicitly asked; when pushing, push to `origin` (the fork), never to `upstream`.
 - Do not amend commits unless explicitly asked.
 
+### The `pipecat` submodule
+
+`.gitmodules` clones it from `https://github.com/dograh-hq/pipecat.git`, which we cannot
+push to. Our fork is `git@github.com:deepera/pipecat.git`, set as the **push** URL only, so
+`pipecat` fetches upstream bumps and pushes our own commits:
+
+```bash
+git -C pipecat remote set-url --push origin git@github.com:deepera/pipecat.git
+```
+
+That setting lives in `.git/modules/pipecat/config` and is **not** cloned — re-run it in
+every fresh checkout.
+
+Pushing this repository never pushes submodule content: the superproject records only a
+commit SHA. A pipecat commit must be pushed to the fork **before** the SHA referencing it is
+committed here, or clones break with `reference is not a tree`. And once a fork-only commit
+is recorded, `.gitmodules` must switch to the fork URL as well, since a fresh clone would
+otherwise fetch from `dograh-hq` and not find it.
+
+Prefer not to patch pipecat at all — carrying a patch means rebasing it onto every upstream
+bump. See `agent/plans/2026-08-07/Round-0002/00-requirements-anthropic-llm.md` (I5) for a
+worked example of retiring a "mandatory" patch that upstream had already fixed.
+
 ## Development Conventions (agent log)
 
 - Keep the agent log focused on our fork's own changes.

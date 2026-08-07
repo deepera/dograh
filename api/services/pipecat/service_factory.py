@@ -3,6 +3,7 @@ from typing import TYPE_CHECKING
 from urllib.parse import urlencode, urlparse, urlunparse
 
 import aiohttp
+from anthropic import AsyncAnthropic
 from fastapi import HTTPException
 from loguru import logger
 
@@ -24,6 +25,10 @@ from api.services.pipecat.gemini_json_schema_adapter import (
 from api.services.pipecat.minimax_tts import MiniMaxOwnedSessionTTSService
 from api.utils.url_security import validate_user_configured_service_url
 from pipecat.services.assemblyai.stt import AssemblyAISTTService, AssemblyAISTTSettings
+from pipecat.services.anthropic.llm import (
+    AnthropicLLMService,
+    AnthropicLLMSettings,
+)
 from pipecat.services.aws.llm import AWSBedrockLLMService, AWSBedrockLLMSettings
 from pipecat.services.azure.llm import AzureLLMService, AzureLLMSettings
 from pipecat.services.azure.stt import AzureSTTService, AzureSTTSettings
@@ -937,6 +942,38 @@ def _is_openai_reasoning_model(model: str) -> bool:
     return bool(model) and "gpt-5" in model
 
 
+# Anthropic models known to accept `thinking={"type": "disabled"}`. Part of the Claude 5
+# family thinks by default, which costs seconds of time-to-first-token in a call, so we
+# switch it off — but claude-fable-5 rejects the parameter outright ("Thinking defaults to
+# adaptive mode when not specified"), and the model field accepts free text.
+#
+# This is an allow-list, not a deny-list, and the direction is deliberate: sending the
+# parameter to a model that refuses it is HTTP 400 on every request — a call that never
+# speaks — while omitting it merely leaves thinking on, which is slower but works.
+_ANTHROPIC_THINKING_DISABLEABLE = (
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "claude-haiku-4-5",
+    "claude-opus-4-8",
+    "claude-opus-4-7",
+    "claude-opus-4-6",
+    "claude-opus-4-5",
+    "claude-sonnet-4-6",
+    "claude-sonnet-4-5",
+)
+
+
+def _anthropic_thinking_settings(model: str) -> dict:
+    """Settings that keep extended thinking out of an Anthropic voice turn."""
+    if model and model.startswith(_ANTHROPIC_THINKING_DISABLEABLE):
+        return {"thinking": AnthropicLLMService.ThinkingConfig(type="disabled")}
+    logger.info(
+        f"Anthropic model '{model}' is not known to accept thinking=disabled; "
+        "leaving the parameter unset"
+    )
+    return {}
+
+
 @_report_service_factory_failures(ErrorSource.LLM, provider_argument=0)
 def create_llm_service_from_provider(
     provider: str,
@@ -994,6 +1031,21 @@ def create_llm_service_from_provider(
             api_key=api_key,
             settings=OpenAILLMSettings(model=model, temperature=0.1),
             **kwargs,
+        )
+    elif provider == ServiceProviders.ANTHROPIC.value:
+        # A custom client is only needed to reach an Anthropic-compatible gateway; the
+        # SDK's own client already targets api.anthropic.com.
+        client = None
+        if base_url and urlparse(base_url).netloc != "api.anthropic.com":
+            _validate_runtime_service_url(base_url, "base_url")
+            client = AsyncAnthropic(api_key=api_key, base_url=base_url)
+        return AnthropicLLMService(
+            api_key=api_key,
+            client=client,
+            retry_on_timeout=True,
+            settings=AnthropicLLMSettings(
+                model=model, **_anthropic_thinking_settings(model)
+            ),
         )
     elif provider == ServiceProviders.GROQ.value:
         return GroqLLMService(
@@ -1338,6 +1390,8 @@ def create_llm_service(
         kwargs["base_url"] = user_config.llm.base_url
         kwargs["reasoning_effort"] = getattr(user_config.llm, "reasoning_effort", None)
         kwargs["verbosity"] = getattr(user_config.llm, "verbosity", None)
+    elif provider == ServiceProviders.ANTHROPIC.value:
+        kwargs["base_url"] = user_config.llm.base_url
     elif provider == ServiceProviders.OPENROUTER.value:
         kwargs["base_url"] = user_config.llm.base_url
     elif provider == ServiceProviders.AZURE.value:
