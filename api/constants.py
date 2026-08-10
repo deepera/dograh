@@ -79,6 +79,12 @@ DOGRAH_MPS_SECRET_KEY = os.getenv("DOGRAH_MPS_SECRET_KEY", None)
 MPS_API_URL = os.getenv("MPS_API_URL", "https://services.dograh.com")
 DOGRAH_DEVOPS_SECRET = os.getenv("DOGRAH_DEVOPS_SECRET") or None
 
+# Knowledge base vector search. hnsw.ef_search trades recall against latency at
+# query time; pgvector's default of 40 already reaches full recall on unfiltered
+# search, while filtered search (one organization among many) improves with a
+# larger value at no measurable cost. Raise it if recall matters more than latency.
+KB_HNSW_EF_SEARCH = int(os.getenv("KB_HNSW_EF_SEARCH", "100"))
+
 # Storage Configuration
 ENABLE_AWS_S3 = os.getenv("ENABLE_AWS_S3", "false").lower() == "true"
 

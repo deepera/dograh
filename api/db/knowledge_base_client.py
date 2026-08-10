@@ -8,6 +8,7 @@ from loguru import logger
 from sqlalchemy import delete, select
 from sqlalchemy.orm import selectinload
 
+from api.constants import KB_HNSW_EF_SEARCH
 from api.db.base_client import BaseDBClient
 from api.db.models import KnowledgeBaseChunkModel, KnowledgeBaseDocumentModel
 
@@ -442,6 +443,22 @@ class KnowledgeBaseClient(BaseDBClient):
             # Convert embedding to string format for PostgreSQL vector type
             embedding_str = "[" + ",".join(map(str, query_embedding)) + "]"
             params[0] = embedding_str  # Set $1
+
+            # Search-time parameters for the HNSW index, scoped to this transaction.
+            #
+            # iterative_scan is not optional: the WHERE clause above filters by
+            # organization and optionally by document, and an index scan applies those
+            # filters *after* fetching its candidates. Without iterative scanning a
+            # filtered query returns nothing at all once the table is large enough for
+            # the planner to choose the index — measured as 0 rows of 250 on 10k
+            # vectors with a 2% filter. strict_order preserves the ORDER BY the caller
+            # relies on; relaxed_order would return rows out of ranking order.
+            await raw_connection.driver_connection.execute(
+                f"SET LOCAL hnsw.ef_search = {int(KB_HNSW_EF_SEARCH)}"
+            )
+            await raw_connection.driver_connection.execute(
+                "SET LOCAL hnsw.iterative_scan = 'strict_order'"
+            )
 
             # Execute query directly with asyncpg
             rows = await raw_connection.driver_connection.fetch(
