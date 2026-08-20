@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { GitHubStarBadge } from '@/components/layout/GitHubStarBadge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { VersionSection } from '@/components/VersionSection';
 import { useAuth } from '@/lib/auth';
 
 export default function OverviewPage() {
@@ -40,6 +41,12 @@ export default function OverviewPage() {
                                 <GitHubStarBadge label="Star us on GitHub" showCount source="overview_page" />
                             </div>
                         )}
+                        {/* The same component the Platform Settings page renders, not a
+                            second rendering of the same facts — one place to change. */}
+                        <div className="rounded-lg border p-4">
+                            <h2 className="mb-1 text-sm font-medium">Version</h2>
+                            <VersionSection />
+                        </div>
                     </CardContent>
                 </Card>
 

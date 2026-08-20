@@ -10,6 +10,12 @@ type BackendStatus = 'reachable' | 'unreachable';
 interface AppConfig {
     uiVersion: string;
     apiVersion: string;
+    // This fork's own version, reported by the API rather than kept as a second
+    // copy here, plus the commits its image was built from. 'unknown' when the
+    // backend is unreachable or predates these fields.
+    shuwaVersion: string;
+    shuwaCommit: string;
+    pipecatCommit: string;
     deploymentMode: string;
     authProvider: string;
     turnEnabled: boolean;
@@ -36,6 +42,9 @@ interface AppConfigContextType {
 const defaultConfig: AppConfig = {
     uiVersion: 'dev',
     apiVersion: 'unavailable',
+    shuwaVersion: 'unknown',
+    shuwaCommit: 'unknown',
+    pipecatCommit: 'unknown',
     deploymentMode: 'oss',
     authProvider: 'local',
     turnEnabled: false,
@@ -88,6 +97,9 @@ export function AppConfigProvider({ children }: { children: ReactNode }) {
             setConfig({
                 uiVersion: data.ui || 'dev',
                 apiVersion: data.api || 'unknown',
+                shuwaVersion: data.shuwaVersion || 'unknown',
+                shuwaCommit: data.shuwaCommit || 'unknown',
+                pipecatCommit: data.pipecatCommit || 'unknown',
                 deploymentMode: data.deploymentMode || 'oss',
                 authProvider: data.authProvider || 'local',
                 turnEnabled: Boolean(data.turnEnabled),

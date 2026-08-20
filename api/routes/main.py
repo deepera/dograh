@@ -72,6 +72,12 @@ for _integration_router in all_routers():
 class HealthResponse(BaseModel):
     status: str
     version: str
+    # This fork's own version, and the commits the running image was built from.
+    # `version` above is upstream's and moves when we rebase; these describe what
+    # is actually deployed. The UI reads them from here rather than keeping a copy.
+    shuwa_version: str
+    shuwa_commit: str
+    pipecat_commit: str
     backend_api_endpoint: str
     # Public URL the deployment is reachable at when it sits behind a Cloudflare
     # tunnel (the host has no public IP). null for a directly-reachable deployment.
@@ -102,6 +108,7 @@ async def health() -> HealthResponse:
         STACK_AUTH_PROJECT_ID,
         STACK_PUBLISHABLE_CLIENT_KEY,
     )
+    from api.shuwa_version import SHUWA_VERSION, pipecat_commit, shuwa_commit
     from api.utils.common import get_backend_endpoints, is_local_or_private_url
 
     backend_endpoint, _ = await get_backend_endpoints()
@@ -120,6 +127,9 @@ async def health() -> HealthResponse:
     return HealthResponse(
         status="ok",
         version=APP_VERSION,
+        shuwa_version=SHUWA_VERSION,
+        shuwa_commit=shuwa_commit(),
+        pipecat_commit=pipecat_commit(),
         backend_api_endpoint=BACKEND_API_ENDPOINT,
         tunnel_url=tunnel_url,
         deployment_mode=DEPLOYMENT_MODE,

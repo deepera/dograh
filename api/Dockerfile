@@ -171,6 +171,18 @@ COPY --chown=dograh:dograh ./docs ./docs
 
 ENV PYTHONPATH=/app
 
+# Build provenance for /health, surfaced in the UI's Platform Settings.
+#
+# .dockerignore excludes .git, so the image cannot work these out for itself —
+# they must be passed in, which deploy/shuwa/Makefile does. These ARG lines are
+# what make that possible: Docker discards a --build-arg for an ARG the Dockerfile
+# does not declare, silently and with a successful build, so leaving them out
+# would ship an image reporting "unknown" with nothing to indicate why.
+ARG SHUWA_COMMIT=unknown
+ARG PIPECAT_COMMIT=unknown
+ENV SHUWA_COMMIT=${SHUWA_COMMIT} \
+    PIPECAT_COMMIT=${PIPECAT_COMMIT}
+
 # Disable file logging in Docker - logs go to stdout for docker logs
 ENV LOG_TO_FILE=false
 
