@@ -26,6 +26,7 @@ from api.services.pipecat.minimax_text import (
     normalize_language_boost,
     parse_pronunciation_dict,
 )
+from api.services.pipecat.elevenlabs_tts import ElevenLabsOwnedSessionHttpTTSService
 from api.services.pipecat.minimax_tts import MiniMaxOwnedSessionTTSService
 from api.utils.url_security import validate_user_configured_service_url
 from pipecat.services.assemblyai.stt import AssemblyAISTTService, AssemblyAISTTSettings
@@ -59,7 +60,11 @@ from pipecat.services.elevenlabs.stt import (
     ElevenLabsRealtimeSTTService,
     ElevenLabsRealtimeSTTSettings,
 )
-from pipecat.services.elevenlabs.tts import ElevenLabsTTSService, ElevenLabsTTSSettings
+from pipecat.services.elevenlabs.tts import (
+    ElevenLabsHttpTTSSettings,
+    ElevenLabsTTSService,
+    ElevenLabsTTSSettings,
+)
 from pipecat.services.gladia.stt import GladiaSTTService, GladiaSTTSettings
 from pipecat.services.google.llm import GoogleLLMService, GoogleLLMSettings
 from pipecat.services.google.stt import GoogleSTTService, GoogleSTTSettings
@@ -210,6 +215,16 @@ def _elevenlabs_websocket_url(base_url: str) -> str:
             path=parsed.path.rstrip("/"),
         )
     )
+
+
+def _is_elevenlabs_v3_model(model: str) -> bool:
+    """Whether an ElevenLabs model needs the HTTP transport instead of the WebSocket.
+
+    The realtime TTS WebSocket does not serve the v3 family: both `stream-input`
+    and `multi-stream-input` reject `eleven_v3` and `eleven_v3_conversational`
+    with a bodiless 403, at every output format. HTTP streaming serves them.
+    """
+    return (model or "").strip().lower().startswith("eleven_v3")
 
 
 def _elevenlabs_realtime_stt_host(base_url: str) -> str:
@@ -631,6 +646,31 @@ def create_tts_service(
         # STT uses the same normalization before adapting it to Pipecat's
         # scheme-less base_url contract.
         _validate_runtime_service_url(user_config.tts.base_url, "base_url")
+        stability = getattr(user_config.tts, "stability", 1.0)
+
+        if _is_elevenlabs_v3_model(user_config.tts.model):
+            # v3 models are not served on the realtime WebSocket (bodiless 403);
+            # they need HTTP streaming. base_url stays https and loses any
+            # trailing slash, which the WebSocket normalization would have done.
+            session = aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=30, sock_connect=5),
+            )
+            return ElevenLabsOwnedSessionHttpTTSService(
+                api_key=user_config.tts.api_key,
+                aiohttp_session=session,
+                base_url=user_config.tts.base_url.strip().rstrip("/"),
+                settings=ElevenLabsHttpTTSSettings(
+                    voice=voice_id,
+                    model=user_config.tts.model,
+                    stability=stability,
+                    speed=user_config.tts.speed,
+                    similarity_boost=0.75,
+                ),
+                text_filters=[xml_function_tag_filter],
+                skip_aggregator_types=["recording_router", "recording"],
+                silence_time_s=1.0,
+            )
+
         elevenlabs_url = _elevenlabs_websocket_url(user_config.tts.base_url)
         return ElevenLabsTTSService(
             reconnect_on_error=False,
@@ -639,7 +679,7 @@ def create_tts_service(
             settings=ElevenLabsTTSSettings(
                 voice=voice_id,
                 model=user_config.tts.model,
-                stability=0.8,
+                stability=stability,
                 speed=user_config.tts.speed,
                 similarity_boost=0.75,
             ),

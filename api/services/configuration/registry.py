@@ -1142,7 +1142,15 @@ class DeepgramTTSConfiguration(BaseServiceConfiguration):
             return "aura-2"
 
 
-ELEVENLABS_TTS_MODELS = ["eleven_flash_v2_5"]
+ELEVENLABS_TTS_MODELS = [
+    "eleven_flash_v2_5",
+    "eleven_turbo_v2_5",
+    "eleven_multilingual_v2",
+    # v3 models are served over HTTP streaming rather than the realtime
+    # WebSocket; the TTS factory routes them there by name.
+    "eleven_v3_conversational",
+    "eleven_v3",
+]
 
 
 @register_tts
@@ -1154,6 +1162,16 @@ class ElevenlabsTTSConfiguration(BaseServiceConfiguration):
         description="ElevenLabs voice ID from your Voice Library.",
     )
     speed: float = Field(default=1.0, ge=0.1, le=2.0, description="Speed of the voice.")
+    stability: float = Field(
+        default=1.0,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Voice stability. Eleven v3 models honour three values — "
+            "0.0 Creative, 0.5 Natural, 1.0 Robust — and snap to the nearest; "
+            "other models accept the full range."
+        ),
+    )
     model: str = Field(
         default="eleven_flash_v2_5",
         description="ElevenLabs TTS model.",
