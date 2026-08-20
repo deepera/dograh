@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { MCPSection } from "@/components/MCPSection";
 import { OrganizationPreferencesSection } from "@/components/OrganizationPreferencesSection";
 import { TelemetrySection } from "@/components/TelemetrySection";
+import { VersionSection } from "@/components/VersionSection";
 import {
   Card,
   CardContent,
@@ -23,6 +24,19 @@ export default function SettingsPage() {
             Manage your platform configuration and integrations.
           </p>
         </div>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Version</CardTitle>
+            <CardDescription>
+              What this deployment is running: the upstream Dograh version, this
+              fork&apos;s own version, and the commits the API image was built from.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <VersionSection />
+          </CardContent>
+        </Card>
 
         <Card>
           <CardHeader>

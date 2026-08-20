@@ -8,6 +8,18 @@ import packageJson from "../../../../../package.json";
 
 const HEALTHCHECK_TIMEOUT_MS = 3000;
 
+// This fork's fields on /health. Declared here rather than in src/client/types.gen.ts
+// because that file is regenerated from the OpenAPI spec (`npm run generate-client`)
+// and a hand-edit there would be overwritten without warning. Optional, so a UI built
+// from this fork still works against an API that predates these fields.
+type ShuwaHealthFields = {
+  shuwa_version?: string;
+  shuwa_commit?: string;
+  pipecat_commit?: string;
+};
+
+const UNKNOWN = "unknown";
+
 function trimTrailingSlash(url: string) {
   return url.endsWith("/") ? url.slice(0, -1) : url;
 }
@@ -31,6 +43,9 @@ export async function GET() {
   const healthcheckUrl = `${backendUrl}/api/v1/health`;
 
   let apiVersion = "unknown";
+  let shuwaVersion = UNKNOWN;
+  let shuwaCommit = UNKNOWN;
+  let pipecatCommit = UNKNOWN;
   let deploymentMode = "oss";
   let authProvider = "local";
   let turnEnabled = false;
@@ -49,8 +64,11 @@ export async function GET() {
     if (!response.ok) {
       backendMessage = `Backend health check at ${healthcheckUrl} returned HTTP ${response.status}.`;
     } else {
-      const data = (await response.json()) as HealthResponse;
+      const data = (await response.json()) as HealthResponse & ShuwaHealthFields;
       apiVersion = data.version;
+      shuwaVersion = data.shuwa_version || UNKNOWN;
+      shuwaCommit = data.shuwa_commit || UNKNOWN;
+      pipecatCommit = data.pipecat_commit || UNKNOWN;
       deploymentMode = data.deployment_mode;
       authProvider = data.auth_provider;
       turnEnabled = Boolean(data.turn_enabled);
@@ -72,6 +90,9 @@ export async function GET() {
   return NextResponse.json({
     ui: uiVersion,
     api: apiVersion,
+    shuwaVersion,
+    shuwaCommit,
+    pipecatCommit,
     deploymentMode,
     authProvider,
     turnEnabled,

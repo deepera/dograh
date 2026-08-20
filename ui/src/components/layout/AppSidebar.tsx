@@ -60,6 +60,7 @@ import { useLatestReleaseVersion } from "@/hooks/useLatestReleaseVersion";
 import type { LocalUser } from "@/lib/auth";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
+import { formatVersion } from "@/lib/version";
 
 type SidebarNavItem = {
   title: string;
@@ -170,7 +171,9 @@ export function AppSidebar() {
   const isCollapsed = !isMobile && state === "collapsed";
 
   // Version info from app config context
-  const versionInfo = config ? { ui: config.uiVersion, api: config.apiVersion } : null;
+  const versionInfo = config
+    ? { ui: config.uiVersion, api: config.apiVersion, shuwa: config.shuwaVersion }
+    : null;
 
   // Check for updates only on self-hosted (OSS) deployments — cloud is managed for the user.
   const { latest: latestRelease, isBehind, isLatest } = useLatestReleaseVersion(
@@ -333,7 +336,7 @@ export function AppSidebar() {
                   className="notranslate text-xs font-normal text-muted-foreground"
                   translate="no"
                 >
-                  v{versionInfo.ui}
+                  {formatVersion(versionInfo.ui, versionInfo.shuwa)}
                 </span>
               )}
             </Link>

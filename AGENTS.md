@@ -45,6 +45,25 @@ source venv/bin/activate && set -a && source api/.env && set +a && python -m scr
 
 ---
 
+# The fork's version
+
+`api/shuwa_version.py` holds `SHUWA_VERSION` — `shuwa-<major>.<minor>.<patch>`, the
+fork's own version, separate from upstream's in `api/pyproject.toml`. Upstream's
+number moves whenever we rebase (1.44.0 became 1.45.0 in Round 0006 without us
+releasing anything); ours identifies what this deployment is running.
+
+**Bump it in the round that changes what gets deployed**, and only there. It is the
+single source of truth: the UI keeps no copy, reading it from `/health` — shown as
+`v1.45.0 (shuwa-0.0.4)` in the sidebar, and in full on the Platform Settings page
+alongside the commits of `dograh-shuwa` and `pipecat`.
+
+Those commits are **build arguments**, not something the running image can discover:
+`.dockerignore` excludes `.git`, so an image has no repository to ask. They are
+declared as `ARG`s in `api/Dockerfile` and passed by `deploy/shuwa/Makefile`. A
+value of `unknown` means the image was built by a bare `docker build` rather than
+`make build-api`; a `-dirty` suffix means the working tree had uncommitted changes,
+so the commit alone does not describe the image.
+
 # Agent Log Mechanism
 
 This fork tracks its own bug-fixing and feature-enhancement work using a
