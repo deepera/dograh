@@ -9,9 +9,13 @@ Two departures from Pipecat's ``ElevenLabsHttpTTSService``, both required for
 
 2. It never sends ``previous_text``. The parent sends it on every request after
    the first one *within a turn*, suppressing it only for models listed in
-   ``ELEVENLABS_CONTEXT_UNSUPPORTED_MODELS`` -- an exact-match set holding just
-   ``"eleven_v3"``. ``eleven_v3_conversational`` is not in it, and the API
-   rejects the parameter::
+   ``ELEVENLABS_CONTEXT_UNSUPPORTED_MODELS``. When Round 0007 found this, that
+   set held only ``"eleven_v3"`` and the conversational variant broke; pipecat
+   1.8 added ``"eleven_v3_conversational"``, so upstream now covers both ids we
+   ship. The set is still an **exact match**, though, while our routing rule is
+   an ``eleven_v3`` prefix -- so any future ``eleven_v3_*`` model would arrive
+   here unprotected. This override keeps that gap closed. The API rejects the
+   parameter::
 
        400 validation_error / unsupported_model
        "Providing previous_text or next_text is not yet supported
