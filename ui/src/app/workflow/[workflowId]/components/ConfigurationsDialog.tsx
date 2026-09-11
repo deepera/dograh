@@ -90,6 +90,7 @@ export const ConfigurationsDialog = ({
                 max_call_duration: maxCallDuration,
                 max_user_idle_timeout: maxUserIdleTimeout,
                 end_call_delay_secs: endCallDelaySecs,
+                user_idle_max_prompts: resolvedWorkflowConfigurations.user_idle_max_prompts,
                 smart_turn_stop_secs: smartTurnStopSecs,
                 turn_start_strategy: turnStartStrategy,
                 turn_start_min_words: turnStartMinWords,

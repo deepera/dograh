@@ -7514,6 +7514,10 @@ export type WorkflowConfigurationDefaults = {
      */
     end_call_delay_secs?: number;
     /**
+     * User Idle Max Prompts
+     */
+    user_idle_max_prompts?: number;
+    /**
      * Smart Turn Stop Secs
      */
     smart_turn_stop_secs?: number;

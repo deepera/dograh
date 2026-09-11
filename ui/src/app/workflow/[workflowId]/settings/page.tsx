@@ -296,6 +296,7 @@ function GeneralSection({
     const [maxCallDuration, setMaxCallDuration] = useState(workflowConfigurations.max_call_duration);
     const [maxUserIdleTimeout, setMaxUserIdleTimeout] = useState(workflowConfigurations.max_user_idle_timeout);
     const [endCallDelaySecs, setEndCallDelaySecs] = useState(workflowConfigurations.end_call_delay_secs);
+    const [userIdleMaxPrompts, setUserIdleMaxPrompts] = useState(workflowConfigurations.user_idle_max_prompts);
     const [smartTurnStopSecs, setSmartTurnStopSecs] = useState(workflowConfigurations.smart_turn_stop_secs);
     const [turnStartStrategy, setTurnStartStrategy] = useState<TurnStartStrategy>(
         workflowConfigurations.turn_start_strategy,
@@ -359,6 +360,7 @@ function GeneralSection({
             maxCallDuration !== workflowConfigurations.max_call_duration ||
             maxUserIdleTimeout !== workflowConfigurations.max_user_idle_timeout ||
             endCallDelaySecs !== workflowConfigurations.end_call_delay_secs ||
+            userIdleMaxPrompts !== workflowConfigurations.user_idle_max_prompts ||
             smartTurnStopSecs !== workflowConfigurations.smart_turn_stop_secs ||
             turnStartStrategy !== workflowConfigurations.turn_start_strategy ||
             turnStartMinWords !== workflowConfigurations.turn_start_min_words ||
@@ -374,7 +376,7 @@ function GeneralSection({
             JSON.stringify(externalPbxLeadHeaders) !==
             JSON.stringify(workflowConfigurations.external_pbx_lead_headers)
         );
-    }, [name, workflowName, ambientNoiseConfig, maxCallDuration, maxUserIdleTimeout, endCallDelaySecs, smartTurnStopSecs, turnStartStrategy, turnStartMinWords, provisionalVadPauseSecs, turnStopStrategy, contextCompactionEnabled, normalizedCallDispositions, includeTranscriptEndTimestamps, externalPbxFieldMappings, externalPbxLeadHeaders, workflowConfigurations]);
+    }, [name, workflowName, ambientNoiseConfig, maxCallDuration, maxUserIdleTimeout, endCallDelaySecs, userIdleMaxPrompts, smartTurnStopSecs, turnStartStrategy, turnStartMinWords, provisionalVadPauseSecs, turnStopStrategy, contextCompactionEnabled, normalizedCallDispositions, includeTranscriptEndTimestamps, externalPbxFieldMappings, externalPbxLeadHeaders, workflowConfigurations]);
 
     useUnsavedChanges("general", isDirty);
 
@@ -447,6 +449,7 @@ function GeneralSection({
                     max_call_duration: maxCallDuration,
                     max_user_idle_timeout: maxUserIdleTimeout,
                     end_call_delay_secs: endCallDelaySecs,
+                    user_idle_max_prompts: userIdleMaxPrompts,
                     smart_turn_stop_secs: smartTurnStopSecs,
                     turn_start_strategy: turnStartStrategy,
                     turn_start_min_words: turnStartMinWords,
@@ -863,6 +866,24 @@ function GeneralSection({
                                 }}
                             />
                             <p className="text-xs text-muted-foreground">Default: 10 seconds</p>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="user_idle_max_prompts" className="text-xs">
+                                User Idle Prompts Before Hangup
+                            </Label>
+                            <Input
+                                id="user_idle_max_prompts"
+                                type="number"
+                                min="1"
+                                max="5"
+                                step="1"
+                                value={userIdleMaxPrompts}
+                                onChange={(e) => {
+                                    const value = parseInt(e.target.value);
+                                    if (!isNaN(value) && value >= 1 && value <= 5) setUserIdleMaxPrompts(value);
+                                }}
+                            />
+                            <p className="text-xs text-muted-foreground">How many times a quiet caller is asked if they are still there (each after the idle timeout) before the call is ended. Default: 1</p>
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="end_call_delay_secs" className="text-xs">

@@ -24,6 +24,11 @@ DEFAULT_MAX_USER_IDLE_TIMEOUT_SECONDS = 10.0
 # Silence kept on the line after the agent's last words before the call is
 # ended. Hanging up the instant the farewell ends reads as being cut off.
 DEFAULT_END_CALL_DELAY_SECS = 5.0
+# How many times a quiet caller is prompted ("are you still there?") before the
+# call is ended on the next silence. Each prompt waits max_user_idle_timeout.
+# 1 is upstream's behaviour; a workflow raises it on its Settings page.
+DEFAULT_USER_IDLE_MAX_PROMPTS = 1
+MAX_USER_IDLE_MAX_PROMPTS = 5
 MAX_END_CALL_DELAY_SECS = 30.0
 DEFAULT_SMART_TURN_STOP_SECS = 2.0
 DEFAULT_TURN_START_STRATEGY = "default"
@@ -150,6 +155,9 @@ class WorkflowConfigurationDefaults(BaseModel):
     max_user_idle_timeout: float = DEFAULT_MAX_USER_IDLE_TIMEOUT_SECONDS
     end_call_delay_secs: float = Field(
         default=DEFAULT_END_CALL_DELAY_SECS, ge=0, le=MAX_END_CALL_DELAY_SECS
+    )
+    user_idle_max_prompts: int = Field(
+        default=DEFAULT_USER_IDLE_MAX_PROMPTS, ge=1, le=MAX_USER_IDLE_MAX_PROMPTS
     )
     smart_turn_stop_secs: float = DEFAULT_SMART_TURN_STOP_SECS
     turn_start_strategy: Literal["default", "min_words", "provisional_vad"] = (

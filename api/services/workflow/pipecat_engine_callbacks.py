@@ -29,11 +29,16 @@ if TYPE_CHECKING:
 
 
 class UserIdleHandler:
-    """Helper class to manage user idle retry logic with state."""
+    """Helper class to manage user idle retry logic with state.
 
-    def __init__(self, engine: "PipecatEngine"):
+    A quiet caller is prompted up to ``max_prompts`` times (each after a full
+    idle timeout); the silence after the last prompt ends the call.
+    """
+
+    def __init__(self, engine: "PipecatEngine", max_prompts: int = 1):
         self._engine = engine
         self._retry_count = 0
+        self._max_prompts = max(1, int(max_prompts))
 
     def reset(self):
         """Reset the retry count when user becomes active."""
@@ -44,7 +49,7 @@ class UserIdleHandler:
         self._retry_count += 1
         logger.debug(f"Handling user_idle, attempt: {self._retry_count}")
 
-        if self._retry_count == 1:
+        if self._retry_count <= self._max_prompts:
             message = {
                 "role": "user",
                 "content": "The user has been quiet. Politely and briefly ask if they're still there in the language that the user has been speaking so far.",
@@ -62,9 +67,11 @@ class UserIdleHandler:
         )
 
 
-def create_user_idle_handler(engine: "PipecatEngine") -> UserIdleHandler:
+def create_user_idle_handler(
+    engine: "PipecatEngine", max_prompts: int = 1
+) -> UserIdleHandler:
     """Return a UserIdleHandler that manages user-idle timeouts with state."""
-    return UserIdleHandler(engine)
+    return UserIdleHandler(engine, max_prompts=max_prompts)
 
 
 # ---------------------------------------------------------------------------

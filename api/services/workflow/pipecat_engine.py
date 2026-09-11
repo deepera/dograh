@@ -220,6 +220,8 @@ class PipecatEngine:
         # Silence kept on the line after the last words, before the EndFrame
         # (set via set_end_call_delay_secs from _run_pipeline; 0 = hang up at once).
         self._end_call_delay_secs: float = 0.0
+        # Prompts a quiet caller gets before the call is ended (set from _run_pipeline).
+        self._user_idle_max_prompts: int = 1
 
         # Transport output processor for injecting audio directly into the
         # output, bypassing STT (set via set_transport_output from _run_pipeline)
@@ -1234,7 +1236,9 @@ class PipecatEngine:
         Returns a UserIdleHandler that manages user-idle timeouts with state.
         The handler tracks retry count and handles escalating prompts.
         """
-        return engine_callbacks.create_user_idle_handler(self)
+        return engine_callbacks.create_user_idle_handler(
+            self, max_prompts=self._user_idle_max_prompts
+        )
 
     def create_max_duration_callback(self):
         """
@@ -1277,6 +1281,10 @@ class PipecatEngine:
     def set_end_call_delay_secs(self, secs: float) -> None:
         """How long the line stays open, silent, after the agent's last words."""
         self._end_call_delay_secs = max(0.0, float(secs or 0.0))
+
+    def set_user_idle_max_prompts(self, count: int) -> None:
+        """How many times a quiet caller is prompted before the call is ended."""
+        self._user_idle_max_prompts = max(1, int(count or 1))
 
     def set_transport_output(self, transport_output) -> None:
         """Set the transport output processor for direct audio playback.
