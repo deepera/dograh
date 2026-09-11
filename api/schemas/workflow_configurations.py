@@ -21,6 +21,10 @@ DEFAULT_MAX_CALL_DURATION_SECONDS = 300
 # its slot purged as stale and the org concurrency limit under-counts.
 MAX_CALL_DURATION_SECONDS = 1200
 DEFAULT_MAX_USER_IDLE_TIMEOUT_SECONDS = 10.0
+# Silence kept on the line after the agent's last words before the call is
+# ended. Hanging up the instant the farewell ends reads as being cut off.
+DEFAULT_END_CALL_DELAY_SECS = 5.0
+MAX_END_CALL_DELAY_SECS = 30.0
 DEFAULT_SMART_TURN_STOP_SECS = 2.0
 DEFAULT_TURN_START_STRATEGY = "default"
 DEFAULT_TURN_START_MIN_WORDS = 3
@@ -143,6 +147,9 @@ class WorkflowConfigurationDefaults(BaseModel):
         le=MAX_CALL_DURATION_SECONDS,
     )
     max_user_idle_timeout: float = DEFAULT_MAX_USER_IDLE_TIMEOUT_SECONDS
+    end_call_delay_secs: float = Field(
+        default=DEFAULT_END_CALL_DELAY_SECS, ge=0, le=MAX_END_CALL_DELAY_SECS
+    )
     smart_turn_stop_secs: float = DEFAULT_SMART_TURN_STOP_SECS
     turn_start_strategy: Literal["default", "min_words"] = DEFAULT_TURN_START_STRATEGY
     turn_start_min_words: int = DEFAULT_TURN_START_MIN_WORDS

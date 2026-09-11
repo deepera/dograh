@@ -7695,6 +7695,10 @@ export type WorkflowConfigurationDefaults = {
      */
     max_user_idle_timeout?: number;
     /**
+     * End Call Delay Secs
+     */
+    end_call_delay_secs?: number;
+    /**
      * Smart Turn Stop Secs
      */
     smart_turn_stop_secs?: number;

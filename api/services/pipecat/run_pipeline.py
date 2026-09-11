@@ -9,6 +9,7 @@ from api.enums import WorkflowRunMode
 from api.errors.failure import mark_failure_reported
 from api.schemas.answer_supervisor import resolve_answer_supervisor_config
 from api.schemas.workflow_configurations import (
+    DEFAULT_END_CALL_DELAY_SECS,
     DEFAULT_MAX_CALL_DURATION_SECONDS,
     DEFAULT_MAX_USER_IDLE_TIMEOUT_SECONDS,
     DEFAULT_SMART_TURN_STOP_SECS,
@@ -957,6 +958,9 @@ async def _run_pipeline_impl(
     # Set the context, audio_config, and audio_buffer after creation
     engine.set_context(context)
     engine.set_audio_config(audio_config)
+    engine.set_end_call_delay_secs(
+        run_configs.get("end_call_delay_secs", DEFAULT_END_CALL_DELAY_SECS)
+    )
 
     assistant_params = LLMAssistantAggregatorParams(
         correct_aggregation_callback=engine.create_aggregation_correction_callback(),
