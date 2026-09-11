@@ -17,6 +17,7 @@ from pipecat.frames.frames import (
     BotStoppedSpeakingFrame,
     CancelFrame,
     EndFrame,
+    OutputAudioRawFrame,
     FunctionCallResultProperties,
     LLMContextFrame,
     TTSSpeakFrame,
@@ -216,6 +217,9 @@ class PipecatEngine:
 
         # Audio configuration (set via set_audio_config from _run_pipeline)
         self._audio_config = None
+        # Silence kept on the line after the last words, before the EndFrame
+        # (set via set_end_call_delay_secs from _run_pipeline; 0 = hang up at once).
+        self._end_call_delay_secs: float = 0.0
 
         # Transport output processor for injecting audio directly into the
         # output, bypassing STT (set via set_transport_output from _run_pipeline)
@@ -1096,6 +1100,24 @@ class PipecatEngine:
             else EndFrame(reason=call_status)
         )
 
+        # A graceful end waits a moment after the agent's last words. The wait
+        # is audio, not a sleep: a run of silence queued on the task travels the
+        # pipeline behind whatever the agent is still saying and is played out
+        # by the transport at real-time pace, so the EndFrame behind it arrives
+        # exactly that long after the speech ends -- a timer started here would
+        # run *during* the farewell and add nothing. Skipped when there is no
+        # audio (text chat) or the end is an abort.
+        if (
+            not abort_immediately
+            and self._end_call_delay_secs > 0
+            and self._audio_config is not None
+        ):
+            rate = self._audio_config.pipeline_sample_rate
+            silence = bytes(int(rate * 2 * self._end_call_delay_secs))  # PCM-16 mono
+            await self.task.queue_frame(
+                OutputAudioRawFrame(audio=silence, sample_rate=rate, num_channels=1)
+            )
+
         # No persist here. This used to write the gathered context before
         # queueing the frame, because the pipeline could be cancelled out from
         # under this coroutine and `on_pipeline_finished` would then write a
@@ -1251,6 +1273,10 @@ class PipecatEngine:
     def set_audio_config(self, audio_config) -> None:
         """Set the audio configuration for the pipeline."""
         self._audio_config = audio_config
+
+    def set_end_call_delay_secs(self, secs: float) -> None:
+        """How long the line stays open, silent, after the agent's last words."""
+        self._end_call_delay_secs = max(0.0, float(secs or 0.0))
 
     def set_transport_output(self, transport_output) -> None:
         """Set the transport output processor for direct audio playback.

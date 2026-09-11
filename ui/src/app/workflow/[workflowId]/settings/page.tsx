@@ -295,6 +295,7 @@ function GeneralSection({
     );
     const [maxCallDuration, setMaxCallDuration] = useState(workflowConfigurations.max_call_duration);
     const [maxUserIdleTimeout, setMaxUserIdleTimeout] = useState(workflowConfigurations.max_user_idle_timeout);
+    const [endCallDelaySecs, setEndCallDelaySecs] = useState(workflowConfigurations.end_call_delay_secs);
     const [smartTurnStopSecs, setSmartTurnStopSecs] = useState(workflowConfigurations.smart_turn_stop_secs);
     const [turnStartStrategy, setTurnStartStrategy] = useState<TurnStartStrategy>(
         workflowConfigurations.turn_start_strategy,
@@ -357,6 +358,7 @@ function GeneralSection({
             JSON.stringify(ambientNoiseConfig) !== JSON.stringify(initAmbient) ||
             maxCallDuration !== workflowConfigurations.max_call_duration ||
             maxUserIdleTimeout !== workflowConfigurations.max_user_idle_timeout ||
+            endCallDelaySecs !== workflowConfigurations.end_call_delay_secs ||
             smartTurnStopSecs !== workflowConfigurations.smart_turn_stop_secs ||
             turnStartStrategy !== workflowConfigurations.turn_start_strategy ||
             turnStartMinWords !== workflowConfigurations.turn_start_min_words ||
@@ -372,7 +374,7 @@ function GeneralSection({
             JSON.stringify(externalPbxLeadHeaders) !==
             JSON.stringify(workflowConfigurations.external_pbx_lead_headers)
         );
-    }, [name, workflowName, ambientNoiseConfig, maxCallDuration, maxUserIdleTimeout, smartTurnStopSecs, turnStartStrategy, turnStartMinWords, provisionalVadPauseSecs, turnStopStrategy, contextCompactionEnabled, normalizedCallDispositions, includeTranscriptEndTimestamps, externalPbxFieldMappings, externalPbxLeadHeaders, workflowConfigurations]);
+    }, [name, workflowName, ambientNoiseConfig, maxCallDuration, maxUserIdleTimeout, endCallDelaySecs, smartTurnStopSecs, turnStartStrategy, turnStartMinWords, provisionalVadPauseSecs, turnStopStrategy, contextCompactionEnabled, normalizedCallDispositions, includeTranscriptEndTimestamps, externalPbxFieldMappings, externalPbxLeadHeaders, workflowConfigurations]);
 
     useUnsavedChanges("general", isDirty);
 
@@ -444,6 +446,7 @@ function GeneralSection({
                     ambient_noise_configuration: ambientNoiseConfig,
                     max_call_duration: maxCallDuration,
                     max_user_idle_timeout: maxUserIdleTimeout,
+                    end_call_delay_secs: endCallDelaySecs,
                     smart_turn_stop_secs: smartTurnStopSecs,
                     turn_start_strategy: turnStartStrategy,
                     turn_start_min_words: turnStartMinWords,
@@ -860,6 +863,24 @@ function GeneralSection({
                                 }}
                             />
                             <p className="text-xs text-muted-foreground">Default: 10 seconds</p>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="end_call_delay_secs" className="text-xs">
+                                End Call Delay (seconds)
+                            </Label>
+                            <Input
+                                id="end_call_delay_secs"
+                                type="number"
+                                min="0"
+                                max="30"
+                                step="1"
+                                value={endCallDelaySecs}
+                                onChange={(e) => {
+                                    const value = parseFloat(e.target.value);
+                                    if (!isNaN(value) && value >= 0 && value <= 30) setEndCallDelaySecs(value);
+                                }}
+                            />
+                            <p className="text-xs text-muted-foreground">Silence kept on the line after the agent&apos;s last words before hanging up. Default: 5 seconds</p>
                         </div>
                     </div>
                 </div>

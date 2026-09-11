@@ -44,6 +44,9 @@ export const ConfigurationsDialog = ({
     const [maxCallDuration, setMaxCallDuration] = useState<number>(
         resolvedWorkflowConfigurations.max_call_duration
     );
+    const [endCallDelaySecs, setEndCallDelaySecs] = useState<number>(
+        resolvedWorkflowConfigurations.end_call_delay_secs
+    );
     const [maxUserIdleTimeout, setMaxUserIdleTimeout] = useState<number>(
         resolvedWorkflowConfigurations.max_user_idle_timeout
     );
@@ -86,6 +89,7 @@ export const ConfigurationsDialog = ({
                 ambient_noise_configuration: ambientNoiseConfig,
                 max_call_duration: maxCallDuration,
                 max_user_idle_timeout: maxUserIdleTimeout,
+                end_call_delay_secs: endCallDelaySecs,
                 smart_turn_stop_secs: smartTurnStopSecs,
                 turn_start_strategy: turnStartStrategy,
                 turn_start_min_words: turnStartMinWords,
@@ -111,6 +115,7 @@ export const ConfigurationsDialog = ({
             setAmbientNoiseConfig(nextWorkflowConfigurations.ambient_noise_configuration);
             setMaxCallDuration(nextWorkflowConfigurations.max_call_duration);
             setMaxUserIdleTimeout(nextWorkflowConfigurations.max_user_idle_timeout);
+            setEndCallDelaySecs(nextWorkflowConfigurations.end_call_delay_secs);
             setSmartTurnStopSecs(nextWorkflowConfigurations.smart_turn_stop_secs);
             setTurnStartStrategy(nextWorkflowConfigurations.turn_start_strategy);
             setTurnStartMinWords(nextWorkflowConfigurations.turn_start_min_words);
@@ -413,6 +418,27 @@ export const ConfigurationsDialog = ({
                                     }}
                                 />
                                 <p className="text-xs text-muted-foreground">Default: 10 seconds</p>
+                            </div>
+
+                            <div className="space-y-2">
+                                <Label htmlFor="end_call_delay_secs" className="text-xs">
+                                    End Call Delay (seconds)
+                                </Label>
+                                <Input
+                                    id="end_call_delay_secs"
+                                    type="number"
+                                    step="1"
+                                    min="0"
+                                    max="30"
+                                    value={endCallDelaySecs}
+                                    onChange={(e) => {
+                                        const value = parseFloat(e.target.value);
+                                        if (!isNaN(value) && value >= 0 && value <= 30) {
+                                            setEndCallDelaySecs(value);
+                                        }
+                                    }}
+                                />
+                                <p className="text-xs text-muted-foreground">Silence kept on the line after the agent&apos;s last words before hanging up. Default: 5 seconds</p>
                             </div>
                         </div>
                     </div>
