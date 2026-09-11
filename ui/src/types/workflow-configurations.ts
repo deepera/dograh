@@ -132,6 +132,7 @@ type WorkflowConfigurationBase = Omit<
     | "max_call_duration"
     | "max_user_idle_timeout"
     | "end_call_delay_secs"
+    | "user_idle_max_prompts"
     | "smart_turn_stop_secs"
     | "turn_start_strategy"
     | "turn_start_min_words"
@@ -149,6 +150,7 @@ export type WorkflowConfigurations = WorkflowConfigurationBase & {
     max_call_duration: number;  // Maximum call duration in seconds
     max_user_idle_timeout: number;  // Maximum user idle time in seconds
     end_call_delay_secs: number;  // Silence kept on the line after the agent's last words, before hanging up
+    user_idle_max_prompts: number;  // Prompts a quiet caller gets before the call is ended
     smart_turn_stop_secs: number;  // Timeout in seconds for incomplete turn detection
     turn_start_strategy: TurnStartStrategy;  // Strategy for detecting start of user turn/interruption
     turn_start_min_words: number;  // Minimum transcribed words required for minimum-word interruptions
@@ -174,6 +176,7 @@ const FALLBACK_WORKFLOW_CONFIGURATIONS: WorkflowConfigurations = {
     max_call_duration: 300,
     max_user_idle_timeout: 10,  // 10 seconds
     end_call_delay_secs: 5,  // 5 seconds
+    user_idle_max_prompts: 1,
     smart_turn_stop_secs: 2,  // 2 seconds
     turn_start_strategy: 'default',  // Default to platform-chosen user turn start detection
     turn_start_min_words: DEFAULT_TURN_START_MIN_WORDS,
@@ -211,6 +214,10 @@ export function resolveWorkflowConfigurations(
             configurations?.end_call_delay_secs
             ?? defaults?.end_call_delay_secs
             ?? FALLBACK_WORKFLOW_CONFIGURATIONS.end_call_delay_secs,
+        user_idle_max_prompts:
+            configurations?.user_idle_max_prompts
+            ?? defaults?.user_idle_max_prompts
+            ?? FALLBACK_WORKFLOW_CONFIGURATIONS.user_idle_max_prompts,
         smart_turn_stop_secs:
             configurations?.smart_turn_stop_secs
             ?? defaults?.smart_turn_stop_secs
