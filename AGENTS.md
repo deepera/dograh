@@ -155,7 +155,9 @@ When asked to commit a round without additional instructions:
 ### The `pipecat` submodule
 
 We carry patches to pipecat, so `.gitmodules` points at **our fork**,
-`git@github.com:deepera/pipecat.git`, on branch `shuwa/minimax-japanese`. Inside the
+`git@github.com:deepera/pipecat.git`, on branch `shuwa-0.0.8` — the branch is named
+after the dograh-shuwa version whose round last changed pipecat, and a round that
+changes pipecat again renames it to its own version (local and remote). Inside the
 submodule, `origin` is the fork (fetch and push) and `upstream` is the read-only
 `dograh-hq` repository that bumps come from:
 
