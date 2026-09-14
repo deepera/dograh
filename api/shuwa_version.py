@@ -21,7 +21,7 @@ the hash alone would not have described the image.
 
 import os
 
-SHUWA_VERSION = "shuwa-0.0.7"
+SHUWA_VERSION = "shuwa-0.0.8"
 
 UNKNOWN_COMMIT = "unknown"
 
