@@ -1,4 +1,4 @@
 [submodule "pipecat"]
 	path = pipecat
 	url = git@github.com:deepera/pipecat.git
-	branch = shuwa/minimax-japanese
+	branch = shuwa-0.0.8
