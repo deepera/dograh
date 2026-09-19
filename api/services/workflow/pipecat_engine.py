@@ -413,16 +413,6 @@ class PipecatEngine:
             )
             logger.info(f"Arguments: {function_call_params.arguments}")
 
-            # Once the call is ending nothing may move it again: a transition
-            # now would replay its speech over the farewell.
-            if self.is_call_disposed():
-                logger.warning(f"Ignoring {name}: the call is already ending")
-                await function_call_params.result_callback(
-                    {"status": "ignored", "reason": "the call is ending"},
-                    properties=FunctionCallResultProperties(run_llm=False),
-                )
-                return
-
             try:
                 # Perform variable extraction before transitioning to new node
                 await self._perform_variable_extraction_if_needed(
