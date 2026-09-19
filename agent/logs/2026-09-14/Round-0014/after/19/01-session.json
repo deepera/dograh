@@ -1,0 +1,236 @@
+{
+  "workflow_run_id": 787,
+  "workflow_id": 19,
+  "name": "R0014-after-19",
+  "mode": "textchat",
+  "state": "running",
+  "is_completed": false,
+  "revision": 4,
+  "initial_context": {
+    "workflow_run_id": 787,
+    "runtime_configuration": {
+      "llm_provider": "openai",
+      "llm_model": "gpt-5.6-luna"
+    },
+    "caller_name": "",
+    "existing_order": {},
+    "greeting_text": ""
+  },
+  "gathered_context": {
+    "nodes_visited": [
+      "受付",
+      "乗車場所"
+    ]
+  },
+  "annotations": {
+    "tester": {
+      "source": "workflow_editor",
+      "modality": "text"
+    }
+  },
+  "session_data": {
+    "version": 1,
+    "status": "idle",
+    "cursor_turn_id": null,
+    "turns": [
+      {
+        "id": "turn_66a39dd38c11",
+        "status": "completed",
+        "created_at": "2026-09-19T02:01:59.567788+00:00",
+        "user_message": null,
+        "assistant_message": {
+          "text": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。",
+          "created_at": "2026-09-19T02:01:59.922654+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:01:59.713417+00:00",
+            "payload": {
+              "node_id": "1",
+              "node_name": "受付",
+              "previous_node_id": null,
+              "previous_node_name": null,
+              "allow_interrupt": false
+            }
+          }
+        ],
+        "usage": {
+          "llm": {},
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 0
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_66a39dd38c11",
+          "current_node_id": "1",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "乗車場所"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_ec2305c5c110",
+        "status": "completed",
+        "created_at": "2026-09-19T02:02:00.000822+00:00",
+        "user_message": {
+          "text": "タクシーをお願いします",
+          "created_at": "2026-09-19T02:02:00.000822+00:00"
+        },
+        "assistant_message": {
+          "text": "かしこまりました。お迎えに上がる場所を教えていただけますか。",
+          "created_at": "2026-09-19T02:02:01.799507+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:02:00.888612+00:00",
+            "payload": {
+              "node_id": "2",
+              "node_name": "乗車場所",
+              "previous_node_id": "1",
+              "previous_node_name": "受付",
+              "allow_interrupt": false
+            }
+          },
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:02:00.891272+00:00",
+            "payload": {
+              "function_name": "move_to_pickup",
+              "tool_call_id": "call_sGf2f5b6kSQzQiHzsy0jAi3q",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:02:00.897219+00:00",
+            "payload": {
+              "function_name": "move_to_pickup",
+              "tool_call_id": "call_sGf2f5b6kSQzQiHzsy0jAi3q",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#31|||gpt-5.6-luna": {
+              "prompt_tokens": 15431,
+              "completion_tokens": 18,
+              "total_tokens": 15449,
+              "cache_read_input_tokens": 15425,
+              "cache_creation_input_tokens": 0,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_ec2305c5c110",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "タクシーをお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_sGf2f5b6kSQzQiHzsy0jAi3q",
+                  "function": {
+                    "name": "move_to_pickup",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_sGf2f5b6kSQzQiHzsy0jAi3q"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "乗車場所"
+            ]
+          },
+          "tool_state": {}
+        }
+      }
+    ],
+    "discarded_future": [],
+    "simulator": {
+      "enabled": false,
+      "config": {}
+    }
+  },
+  "checkpoint": {
+    "version": 1,
+    "anchor_turn_id": "turn_ec2305c5c110",
+    "current_node_id": "2",
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "タクシーをお願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_sGf2f5b6kSQzQiHzsy0jAi3q",
+            "function": {
+              "name": "move_to_pickup",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_sGf2f5b6kSQzQiHzsy0jAi3q"
+      }
+    ],
+    "gathered_context": {
+      "nodes_visited": [
+        "受付",
+        "乗車場所"
+      ]
+    },
+    "tool_state": {}
+  },
+  "created_at": "2026-09-19T02:01:59.563369Z",
+  "updated_at": "2026-09-19T02:02:01.803447Z"
+}

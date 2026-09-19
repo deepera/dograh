@@ -1,0 +1,241 @@
+{
+  "workflow_run_id": 786,
+  "workflow_id": 11,
+  "name": "R0014-after-11",
+  "mode": "textchat",
+  "state": "running",
+  "is_completed": false,
+  "revision": 4,
+  "initial_context": {
+    "workflow_run_id": 786,
+    "runtime_configuration": {
+      "llm_provider": "openai",
+      "llm_model": "gpt-5.5"
+    }
+  },
+  "gathered_context": {
+    "nodes_visited": [
+      "受付",
+      "ご注文内容"
+    ]
+  },
+  "annotations": {
+    "tester": {
+      "source": "workflow_editor",
+      "modality": "text"
+    }
+  },
+  "session_data": {
+    "version": 1,
+    "status": "idle",
+    "cursor_turn_id": null,
+    "turns": [
+      {
+        "id": "turn_1087749a335a",
+        "status": "completed",
+        "created_at": "2026-09-19T02:01:48.552326+00:00",
+        "user_message": null,
+        "assistant_message": {
+          "text": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。",
+          "created_at": "2026-09-19T02:01:48.864922+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:01:48.659589+00:00",
+            "payload": {
+              "node_id": "1",
+              "node_name": "受付",
+              "previous_node_id": null,
+              "previous_node_name": null,
+              "allow_interrupt": false
+            }
+          }
+        ],
+        "usage": {
+          "llm": {},
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 0
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_1087749a335a",
+          "current_node_id": "1",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "ご注文内容"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_e3971a27a1e4",
+        "status": "completed",
+        "created_at": "2026-09-19T02:01:48.938978+00:00",
+        "user_message": {
+          "text": "こんにちは、注文をお願いします",
+          "created_at": "2026-09-19T02:01:48.938978+00:00"
+        },
+        "assistant_message": {
+          "text": "ありがとうございます。ご希望の商品をうけたまわります。デコポン、桃、スイカ、いちごがございますが、どちらをいくつご希望でしょうか。",
+          "created_at": "2026-09-19T02:01:51.438457+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:01:49.859399+00:00",
+            "payload": {
+              "node_id": "2",
+              "node_name": "ご注文内容",
+              "previous_node_id": "1",
+              "previous_node_name": "受付",
+              "allow_interrupt": true
+            }
+          },
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:01:49.864025+00:00",
+            "payload": {
+              "function_name": "move_to_order",
+              "tool_call_id": "call_SV8CBcli55lqLZI6tBrvy5iq",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:01:49.870401+00:00",
+            "payload": {
+              "function_name": "move_to_order",
+              "tool_call_id": "call_SV8CBcli55lqLZI6tBrvy5iq",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#25|||gpt-5.5": {
+              "prompt_tokens": 8204,
+              "completion_tokens": 59,
+              "total_tokens": 8263,
+              "cache_read_input_tokens": 2688,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_e3971a27a1e4",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_SV8CBcli55lqLZI6tBrvy5iq",
+                  "function": {
+                    "name": "move_to_order",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_SV8CBcli55lqLZI6tBrvy5iq"
+            },
+            {
+              "role": "assistant",
+              "content": "ありがとうございます。ご希望の商品をうけたまわります。デコポン、桃、スイカ、いちごがございますが、どちらをいくつご希望でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "ご注文内容"
+            ]
+          },
+          "tool_state": {}
+        }
+      }
+    ],
+    "discarded_future": [],
+    "simulator": {
+      "enabled": false,
+      "config": {}
+    }
+  },
+  "checkpoint": {
+    "version": 1,
+    "anchor_turn_id": "turn_e3971a27a1e4",
+    "current_node_id": "2",
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "こんにちは、注文をお願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_SV8CBcli55lqLZI6tBrvy5iq",
+            "function": {
+              "name": "move_to_order",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_SV8CBcli55lqLZI6tBrvy5iq"
+      },
+      {
+        "role": "assistant",
+        "content": "ありがとうございます。ご希望の商品をうけたまわります。デコポン、桃、スイカ、いちごがございますが、どちらをいくつご希望でしょうか。"
+      }
+    ],
+    "gathered_context": {
+      "nodes_visited": [
+        "受付",
+        "ご注文内容"
+      ]
+    },
+    "tool_state": {}
+  },
+  "created_at": "2026-09-19T02:01:48.547460Z",
+  "updated_at": "2026-09-19T02:01:51.442115Z"
+}

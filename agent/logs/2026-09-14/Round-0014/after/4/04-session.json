@@ -1,0 +1,791 @@
+{
+  "workflow_run_id": 784,
+  "workflow_id": 4,
+  "name": "R0014-after-4",
+  "mode": "textchat",
+  "state": "running",
+  "is_completed": false,
+  "revision": 10,
+  "initial_context": {
+    "workflow_run_id": 784,
+    "runtime_configuration": {
+      "llm_provider": "openai",
+      "llm_model": "gpt-5.5"
+    }
+  },
+  "gathered_context": {
+    "nodes_visited": [
+      "受付",
+      "商品と数量",
+      "ブルーベリー",
+      "ご依頼主情報"
+    ],
+    "product_variety": "いちご",
+    "total_quantity_boxes": 2,
+    "tv_cm_source": "",
+    "extracted_variables": {
+      "product_variety": "いちご",
+      "total_quantity_boxes": 2,
+      "tv_cm_source": "",
+      "blueberry_bags": 0
+    },
+    "blueberry_bags": 0
+  },
+  "annotations": {
+    "tester": {
+      "source": "workflow_editor",
+      "modality": "text"
+    }
+  },
+  "session_data": {
+    "version": 1,
+    "status": "idle",
+    "cursor_turn_id": null,
+    "turns": [
+      {
+        "id": "turn_33f45231e175",
+        "status": "completed",
+        "created_at": "2026-09-19T02:01:15.871609+00:00",
+        "user_message": null,
+        "assistant_message": {
+          "text": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。",
+          "created_at": "2026-09-19T02:01:16.194568+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:01:15.989756+00:00",
+            "payload": {
+              "node_id": "1",
+              "node_name": "受付",
+              "previous_node_id": null,
+              "previous_node_name": null,
+              "allow_interrupt": false
+            }
+          }
+        ],
+        "usage": {
+          "llm": {},
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 0
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_33f45231e175",
+          "current_node_id": "1",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_a931a951f6b3",
+        "status": "completed",
+        "created_at": "2026-09-19T02:01:16.275006+00:00",
+        "user_message": {
+          "text": "いちごを注文したいです",
+          "created_at": "2026-09-19T02:01:16.275006+00:00"
+        },
+        "assistant_message": {
+          "text": "いちごですね。ありがとうございます。\n\nいちごは、朝摘みの完熟したものを、大粒から中粒まで混合で、1箱およそ1キロ、お詰めしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様3箱までお受けできます。\n\nいちごは、なんばこ、ご希望でしょうか？",
+          "created_at": "2026-09-19T02:01:18.896260+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:01:17.271781+00:00",
+            "payload": {
+              "node_id": "2",
+              "node_name": "商品と数量",
+              "previous_node_id": "1",
+              "previous_node_name": "受付",
+              "allow_interrupt": false
+            }
+          },
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:01:17.272804+00:00",
+            "payload": {
+              "function_name": "move_to_product",
+              "tool_call_id": "call_fQhHlzLwDUdN3iv4zz2ogtoe",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:01:17.272853+00:00",
+            "payload": {
+              "function_name": "move_to_product",
+              "tool_call_id": "call_fQhHlzLwDUdN3iv4zz2ogtoe",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#13|||gpt-5.5": {
+              "prompt_tokens": 20071,
+              "completion_tokens": 103,
+              "total_tokens": 20174,
+              "cache_read_input_tokens": 6784,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_a931a951f6b3",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "いちごを注文したいです"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_fQhHlzLwDUdN3iv4zz2ogtoe",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_fQhHlzLwDUdN3iv4zz2ogtoe"
+            },
+            {
+              "role": "assistant",
+              "content": "いちごですね。ありがとうございます。\n\nいちごは、朝摘みの完熟したものを、大粒から中粒まで混合で、1箱およそ1キロ、お詰めしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様3箱までお受けできます。\n\nいちごは、なんばこ、ご希望でしょうか？"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量",
+              "ブルーベリー"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_b8b0ac6ed4e0",
+        "status": "completed",
+        "created_at": "2026-09-19T02:01:18.979034+00:00",
+        "user_message": {
+          "text": "2箱お願いします",
+          "created_at": "2026-09-19T02:01:18.979034+00:00"
+        },
+        "assistant_message": {
+          "text": "ふたはこで、ご注文を承ります。\n\nそれでは、ブルーベリーのご案内でございます。今回いちごをご注文いただいた方に、ベリーガーデンで人気の、甘酸っぱいブルーベリーを、ふたふくろ1,200円で、ご一緒にお入れできます。いちごだけでも、もちろん大丈夫でございます。いかがいたしましょうか？",
+          "created_at": "2026-09-19T02:01:23.386117+00:00"
+        },
+        "events": [
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:01:20.081307+00:00",
+            "payload": {
+              "function_name": "move_to_blueberry",
+              "tool_call_id": "call_CvuTcJ0xFMoGx75aM7elsPRt",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:01:21.240960+00:00",
+            "payload": {
+              "node_id": "3",
+              "node_name": "ブルーベリー",
+              "previous_node_id": "2",
+              "previous_node_name": "商品と数量",
+              "allow_interrupt": false
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:01:21.242053+00:00",
+            "payload": {
+              "function_name": "move_to_blueberry",
+              "tool_call_id": "call_CvuTcJ0xFMoGx75aM7elsPRt",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#14|||gpt-5.5": {
+              "prompt_tokens": 20375,
+              "completion_tokens": 111,
+              "total_tokens": 20486,
+              "cache_read_input_tokens": 6784,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 4
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_b8b0ac6ed4e0",
+          "current_node_id": "3",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "いちごを注文したいです"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_fQhHlzLwDUdN3iv4zz2ogtoe",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_fQhHlzLwDUdN3iv4zz2ogtoe"
+            },
+            {
+              "role": "assistant",
+              "content": "いちごですね。ありがとうございます。\n\nいちごは、朝摘みの完熟したものを、大粒から中粒まで混合で、1箱およそ1キロ、お詰めしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様3箱までお受けできます。\n\nいちごは、なんばこ、ご希望でしょうか？"
+            },
+            {
+              "role": "user",
+              "content": "2箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_CvuTcJ0xFMoGx75aM7elsPRt",
+                  "function": {
+                    "name": "move_to_blueberry",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_CvuTcJ0xFMoGx75aM7elsPRt"
+            },
+            {
+              "role": "assistant",
+              "content": "ふたはこで、ご注文を承ります。\n\nそれでは、ブルーベリーのご案内でございます。今回いちごをご注文いただいた方に、ベリーガーデンで人気の、甘酸っぱいブルーベリーを、ふたふくろ1,200円で、ご一緒にお入れできます。いちごだけでも、もちろん大丈夫でございます。いかがいたしましょうか？"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量",
+              "ブルーベリー",
+              "ご依頼主情報"
+            ],
+            "product_variety": "いちご",
+            "total_quantity_boxes": 2,
+            "tv_cm_source": "",
+            "extracted_variables": {
+              "product_variety": "いちご",
+              "total_quantity_boxes": 2,
+              "tv_cm_source": "",
+              "blueberry_bags": 0
+            }
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_04131acfcc71",
+        "status": "completed",
+        "created_at": "2026-09-19T02:01:23.470667+00:00",
+        "user_message": {
+          "text": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です",
+          "created_at": "2026-09-19T02:01:23.470667+00:00"
+        },
+        "assistant_message": {
+          "text": "かしこまりました。いちごのみで、承ります。\n\nそれでは、ご請求と、お届け先のご確認をさせていただきます。ご請求のご案内と、お荷物のお届けは、すべて同じご住所でよろしいでしょうか？それとも、別のお届け先がございますか？",
+          "created_at": "2026-09-19T02:01:27.931213+00:00"
+        },
+        "events": [
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:01:25.503095+00:00",
+            "payload": {
+              "function_name": "move_to_address",
+              "tool_call_id": "call_84TVnYyWnPI6cd4PLlb1E3OS",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:01:26.415487+00:00",
+            "payload": {
+              "node_id": "5",
+              "node_name": "ご依頼主情報",
+              "previous_node_id": "3",
+              "previous_node_name": "ブルーベリー",
+              "allow_interrupt": false
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:01:26.416240+00:00",
+            "payload": {
+              "function_name": "move_to_address",
+              "tool_call_id": "call_84TVnYyWnPI6cd4PLlb1E3OS",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#15|||gpt-5.5": {
+              "prompt_tokens": 21555,
+              "completion_tokens": 92,
+              "total_tokens": 21647,
+              "cache_read_input_tokens": 16640,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 4
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_04131acfcc71",
+          "current_node_id": "5",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "いちごを注文したいです"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_fQhHlzLwDUdN3iv4zz2ogtoe",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_fQhHlzLwDUdN3iv4zz2ogtoe"
+            },
+            {
+              "role": "assistant",
+              "content": "いちごですね。ありがとうございます。\n\nいちごは、朝摘みの完熟したものを、大粒から中粒まで混合で、1箱およそ1キロ、お詰めしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様3箱までお受けできます。\n\nいちごは、なんばこ、ご希望でしょうか？"
+            },
+            {
+              "role": "user",
+              "content": "2箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_CvuTcJ0xFMoGx75aM7elsPRt",
+                  "function": {
+                    "name": "move_to_blueberry",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_CvuTcJ0xFMoGx75aM7elsPRt"
+            },
+            {
+              "role": "assistant",
+              "content": "ふたはこで、ご注文を承ります。\n\nそれでは、ブルーベリーのご案内でございます。今回いちごをご注文いただいた方に、ベリーガーデンで人気の、甘酸っぱいブルーベリーを、ふたふくろ1,200円で、ご一緒にお入れできます。いちごだけでも、もちろん大丈夫でございます。いかがいたしましょうか？"
+            },
+            {
+              "role": "user",
+              "content": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_84TVnYyWnPI6cd4PLlb1E3OS",
+                  "function": {
+                    "name": "move_to_address",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_84TVnYyWnPI6cd4PLlb1E3OS"
+            },
+            {
+              "role": "assistant",
+              "content": "かしこまりました。いちごのみで、承ります。\n\nそれでは、ご請求と、お届け先のご確認をさせていただきます。ご請求のご案内と、お荷物のお届けは、すべて同じご住所でよろしいでしょうか？それとも、別のお届け先がございますか？"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量",
+              "ブルーベリー",
+              "ご依頼主情報"
+            ],
+            "product_variety": "いちご",
+            "total_quantity_boxes": 2,
+            "tv_cm_source": "",
+            "extracted_variables": {
+              "product_variety": "いちご",
+              "total_quantity_boxes": 2,
+              "tv_cm_source": "",
+              "blueberry_bags": 0
+            },
+            "blueberry_bags": 0
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_b92d23790836",
+        "status": "completed",
+        "created_at": "2026-09-19T02:01:28.020322+00:00",
+        "user_message": {
+          "text": "はい、それでお願いします。以上です、ありがとうございました",
+          "created_at": "2026-09-19T02:01:28.020322+00:00"
+        },
+        "assistant_message": {
+          "text": "ありがとうございます。すべて同じご住所で、承ります。\n\nお電話番号は、ぜろ、きゅう、ぜろ、の、いち、に、さん、よん、の、ご、ろく、なな、はち。お間違いないでしょうか？",
+          "created_at": "2026-09-19T02:01:30.343217+00:00"
+        },
+        "events": [],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#16|||gpt-5.5": {
+              "prompt_tokens": 11565,
+              "completion_tokens": 64,
+              "total_tokens": 11629,
+              "cache_read_input_tokens": 10880,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_b92d23790836",
+          "current_node_id": "5",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "いちごを注文したいです"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_fQhHlzLwDUdN3iv4zz2ogtoe",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_fQhHlzLwDUdN3iv4zz2ogtoe"
+            },
+            {
+              "role": "assistant",
+              "content": "いちごですね。ありがとうございます。\n\nいちごは、朝摘みの完熟したものを、大粒から中粒まで混合で、1箱およそ1キロ、お詰めしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様3箱までお受けできます。\n\nいちごは、なんばこ、ご希望でしょうか？"
+            },
+            {
+              "role": "user",
+              "content": "2箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_CvuTcJ0xFMoGx75aM7elsPRt",
+                  "function": {
+                    "name": "move_to_blueberry",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_CvuTcJ0xFMoGx75aM7elsPRt"
+            },
+            {
+              "role": "assistant",
+              "content": "ふたはこで、ご注文を承ります。\n\nそれでは、ブルーベリーのご案内でございます。今回いちごをご注文いただいた方に、ベリーガーデンで人気の、甘酸っぱいブルーベリーを、ふたふくろ1,200円で、ご一緒にお入れできます。いちごだけでも、もちろん大丈夫でございます。いかがいたしましょうか？"
+            },
+            {
+              "role": "user",
+              "content": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_84TVnYyWnPI6cd4PLlb1E3OS",
+                  "function": {
+                    "name": "move_to_address",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_84TVnYyWnPI6cd4PLlb1E3OS"
+            },
+            {
+              "role": "assistant",
+              "content": "かしこまりました。いちごのみで、承ります。\n\nそれでは、ご請求と、お届け先のご確認をさせていただきます。ご請求のご案内と、お荷物のお届けは、すべて同じご住所でよろしいでしょうか？それとも、別のお届け先がございますか？"
+            },
+            {
+              "role": "user",
+              "content": "はい、それでお願いします。以上です、ありがとうございました"
+            },
+            {
+              "role": "assistant",
+              "content": "ありがとうございます。すべて同じご住所で、承ります。\n\nお電話番号は、ぜろ、きゅう、ぜろ、の、いち、に、さん、よん、の、ご、ろく、なな、はち。お間違いないでしょうか？"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量",
+              "ブルーベリー",
+              "ご依頼主情報"
+            ],
+            "product_variety": "いちご",
+            "total_quantity_boxes": 2,
+            "tv_cm_source": "",
+            "extracted_variables": {
+              "product_variety": "いちご",
+              "total_quantity_boxes": 2,
+              "tv_cm_source": "",
+              "blueberry_bags": 0
+            },
+            "blueberry_bags": 0
+          },
+          "tool_state": {}
+        }
+      }
+    ],
+    "discarded_future": [],
+    "simulator": {
+      "enabled": false,
+      "config": {}
+    }
+  },
+  "checkpoint": {
+    "version": 1,
+    "anchor_turn_id": "turn_b92d23790836",
+    "current_node_id": "5",
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "いちごを注文したいです"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_fQhHlzLwDUdN3iv4zz2ogtoe",
+            "function": {
+              "name": "move_to_product",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_fQhHlzLwDUdN3iv4zz2ogtoe"
+      },
+      {
+        "role": "assistant",
+        "content": "いちごですね。ありがとうございます。\n\nいちごは、朝摘みの完熟したものを、大粒から中粒まで混合で、1箱およそ1キロ、お詰めしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様3箱までお受けできます。\n\nいちごは、なんばこ、ご希望でしょうか？"
+      },
+      {
+        "role": "user",
+        "content": "2箱お願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_CvuTcJ0xFMoGx75aM7elsPRt",
+            "function": {
+              "name": "move_to_blueberry",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_CvuTcJ0xFMoGx75aM7elsPRt"
+      },
+      {
+        "role": "assistant",
+        "content": "ふたはこで、ご注文を承ります。\n\nそれでは、ブルーベリーのご案内でございます。今回いちごをご注文いただいた方に、ベリーガーデンで人気の、甘酸っぱいブルーベリーを、ふたふくろ1,200円で、ご一緒にお入れできます。いちごだけでも、もちろん大丈夫でございます。いかがいたしましょうか？"
+      },
+      {
+        "role": "user",
+        "content": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_84TVnYyWnPI6cd4PLlb1E3OS",
+            "function": {
+              "name": "move_to_address",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_84TVnYyWnPI6cd4PLlb1E3OS"
+      },
+      {
+        "role": "assistant",
+        "content": "かしこまりました。いちごのみで、承ります。\n\nそれでは、ご請求と、お届け先のご確認をさせていただきます。ご請求のご案内と、お荷物のお届けは、すべて同じご住所でよろしいでしょうか？それとも、別のお届け先がございますか？"
+      },
+      {
+        "role": "user",
+        "content": "はい、それでお願いします。以上です、ありがとうございました"
+      },
+      {
+        "role": "assistant",
+        "content": "ありがとうございます。すべて同じご住所で、承ります。\n\nお電話番号は、ぜろ、きゅう、ぜろ、の、いち、に、さん、よん、の、ご、ろく、なな、はち。お間違いないでしょうか？"
+      }
+    ],
+    "gathered_context": {
+      "nodes_visited": [
+        "受付",
+        "商品と数量",
+        "ブルーベリー",
+        "ご依頼主情報"
+      ],
+      "product_variety": "いちご",
+      "total_quantity_boxes": 2,
+      "tv_cm_source": "",
+      "extracted_variables": {
+        "product_variety": "いちご",
+        "total_quantity_boxes": 2,
+        "tv_cm_source": "",
+        "blueberry_bags": 0
+      },
+      "blueberry_bags": 0
+    },
+    "tool_state": {}
+  },
+  "created_at": "2026-09-19T02:01:15.867394Z",
+  "updated_at": "2026-09-19T02:01:30.347675Z"
+}

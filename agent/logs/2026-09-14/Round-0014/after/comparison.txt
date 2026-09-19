@@ -1,0 +1,222 @@
+--- workflow 2
+--- /dev/fd/63	2026-09-19 02:02:21.550414880 +0000
++++ /dev/fd/62	2026-09-19 02:02:21.551414854 +0000
+@@ -1,13 +1,12 @@
+ {
+-  "current_node_id": "5",
++  "current_node_id": "3",
+   "ends": [],
+   "faults": [],
+   "is_completed": true,
+   "nodes": [
+     "1",
+     "2",
+-    "3",
+-    "5"
++    "3"
+   ],
+   "run_vars": [
+     "call_disposition",
+@@ -24,12 +23,10 @@
+   "state": "completed",
+   "tools": [
+     "move_to_product",
+-    "move_to_hoshiimo",
+-    "move_to_address"
++    "move_to_hoshiimo"
+   ],
+   "vars": [
+     "extracted_variables",
+-    "hoshiimo_bags",
+     "nodes_visited",
+     "product_variety",
+     "total_quantity_boxes",
+--- workflow 4
+--- /dev/fd/63	2026-09-19 02:02:21.586249332 +0000
++++ /dev/fd/62	2026-09-19 02:02:21.586249332 +0000
+@@ -11,13 +11,21 @@
+   ],
+   "run_vars": [
+     "blueberry_bags",
++    "boxes_to_customer",
+     "call_disposition",
+     "call_status",
+     "call_tags",
++    "customer_address",
++    "customer_name_kana",
++    "customer_name_kanji",
++    "customer_phone_number",
++    "customer_postal_code",
+     "extracted_variables",
+     "mapped_call_disposition",
+     "nodes_visited",
+     "product_variety",
++    "same_address",
++    "shipping_plan",
+     "total_quantity_boxes",
+     "tv_cm_source"
+   ],
+--- workflow 5
+--- /dev/fd/63	2026-09-19 02:02:21.621370042 +0000
++++ /dev/fd/62	2026-09-19 02:02:21.621370042 +0000
+@@ -11,13 +11,21 @@
+   ],
+   "run_vars": [
+     "blueberry_bags",
++    "boxes_to_customer",
+     "call_disposition",
+     "call_status",
+     "call_tags",
++    "customer_address",
++    "customer_name_kana",
++    "customer_name_kanji",
++    "customer_phone_number",
++    "customer_postal_code",
+     "extracted_variables",
+     "mapped_call_disposition",
+     "nodes_visited",
+     "product_variety",
++    "same_address",
++    "shipping_plan",
+     "total_quantity_boxes",
+     "tv_cm_source"
+   ],
+--- workflow 11
+--- /dev/fd/63	2026-09-19 02:02:21.656121784 +0000
++++ /dev/fd/62	2026-09-19 02:02:21.656121784 +0000
+@@ -11,8 +11,13 @@
+     "call_disposition",
+     "call_status",
+     "call_tags",
++    "dekopon_boxes",
++    "extracted_variables",
+     "mapped_call_disposition",
+-    "nodes_visited"
++    "momo_boxes",
++    "nodes_visited",
++    "strawberry_bags",
++    "suika_count"
+   ],
+   "state": "completed",
+   "tools": [
+--- workflow 13
+--- /dev/fd/63	2026-09-19 02:02:21.686411339 +0000
++++ /dev/fd/62	2026-09-19 02:02:21.688411287 +0000
+@@ -10,14 +10,22 @@
+     "5"
+   ],
+   "run_vars": [
++    "boxes_to_customer",
+     "call_disposition",
+     "call_status",
+     "call_tags",
++    "customer_address",
++    "customer_name_kana",
++    "customer_name_kanji",
++    "customer_phone_number",
++    "customer_postal_code",
+     "extracted_variables",
+     "hoshiimo_bags",
+     "mapped_call_disposition",
+     "nodes_visited",
+     "product_variety",
++    "same_address",
++    "shipping_plan",
+     "total_quantity_boxes",
+     "tv_cm_source"
+   ],
+--- workflow 19
+--- /dev/fd/63	2026-09-19 02:02:21.718410506 +0000
++++ /dev/fd/62	2026-09-19 02:02:21.719410480 +0000
+@@ -1,40 +1,34 @@
+ {
+-  "current_node_id": "6",
+-  "ends": [
+-    "end_call"
+-  ],
++  "current_node_id": "4",
++  "ends": [],
+   "faults": [],
+   "is_completed": true,
+   "nodes": [
+     "1",
+     "2",
+-    "3",
+-    "6"
++    "4"
+   ],
+   "run_vars": [
+     "call_disposition",
+     "call_status",
+     "call_tags",
+-    "dropoff_location",
++    "eta_mins",
+     "extracted_variables",
+     "mapped_call_disposition",
+     "nodes_visited",
+-    "pickup_location"
++    "pickup_location",
++    "taxi_lpn"
+   ],
+   "state": "completed",
+   "tools": [
+     "move_to_pickup",
+     "taxi_booking",
+-    "move_to_dropoff",
+-    "end_call"
++    "taxi_booking",
++    "move_to_search",
++    "taxi_booking"
+   ],
+   "vars": [
+-    "call_disposition",
+-    "call_status",
+-    "call_tags",
+-    "dropoff_location",
+     "extracted_variables",
+-    "mapped_call_disposition",
+     "nodes_visited",
+     "pickup_location"
+   ]
+
+======================================================================
+Verdict (plan §5 pass rule), judged 2026-09-19 after the diffs above
+======================================================================
+
+All six sessions on the new image completed (`is_completed` true, `state`
+completed, `faults` empty, no fault events); the "must" rows that differ from
+the baseline were each traced to one of two causes, neither a regression:
+
+1. Variable key sets (workflows 4, 5, 11, 13; also `run_vars` of 2 and 19).
+   The new image extracts the final node's variables when a text chat ends
+   without a transition: upstream 8d285e96 "fix: extract node variables when
+   a text chat ends without a transition (#783)", part of 1.47. The baseline
+   (1.46) stopped at the same nodes but never ran that extraction, so its key
+   sets are subsets of the new ones. Intended upstream behaviour, not a fault.
+
+2. Node paths and tool sequences (workflows 2 and 19). The scripted turns
+   are identical (checked); the LLM (gpt-5.5) chose differently. Evidence:
+   - after-rerun/ : both workflows rerun once more on the new image (runs
+     788, 789) — identical summaries to the first after-run.
+   - ab-old/     : the pre-rebase image (dfa8cd83 + pipecat cb4e61b0b,
+     rebuilt as shuwa/dograh-api:pre-round-0014, run on 127.0.0.1:58000
+     against a scratch database restored from the pre-upgrade pg_dump; ARI
+     manager and campaign orchestrator disabled) ran the same scripts twice:
+       workflow 2 : run1 = the BASELINE path (1,2,3,5; move_to_address),
+                    run2 = the NEW-IMAGE path (1,2,3; stops at hoshiimo).
+       workflow 19: run1 and run2 = the NEW-IMAGE path (1,2,4; move_to_search,
+                    dispatch found; no end_call) — the baseline's path
+                    (1,2,3,6 via move_to_dropoff and end_call) was the odd one.
+     The old code produces both shapes; the new code's shape is one the old
+     code also produces. Non-determinism of the model, not of the build.
+   (Run ids under ab-old/ are the scratch database's own sequence — 782–785 —
+   and do not refer to the live database's runs 782–787 under after/.)
+
+Per-workflow verdicts: 2 PASS (LLM non-determinism, shown on the old image);
+4 PASS; 5 PASS; 11 PASS (check_stock DNS failure pre-existing, identical in
+the baseline); 13 PASS (all four: vars-only, upstream #783); 19 PASS (LLM
+non-determinism, shown on the old image). Round not blocked.
+
+A/B teardown: container r14ab-api, database r14ab and the pre-round-0014
+image removed; the worktrees removed. The dump /tmp/round-0014-pre-1.47.dump
+is kept for the §6 rollback.

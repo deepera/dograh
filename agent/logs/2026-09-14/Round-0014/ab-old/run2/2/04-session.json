@@ -1,0 +1,636 @@
+{
+  "workflow_run_id": 784,
+  "workflow_id": 2,
+  "name": "R0014-old-run2-2",
+  "mode": "textchat",
+  "state": "running",
+  "is_completed": false,
+  "revision": 10,
+  "initial_context": {
+    "runtime_configuration": {
+      "llm_provider": "openai",
+      "llm_model": "gpt-5.5"
+    }
+  },
+  "gathered_context": {
+    "nodes_visited": [
+      "受付",
+      "商品と数量",
+      "ほし芋"
+    ],
+    "product_variety": "おでこちゃん",
+    "total_quantity_boxes": 1,
+    "tv_cm_source": "",
+    "extracted_variables": {
+      "product_variety": "おでこちゃん",
+      "total_quantity_boxes": 1,
+      "tv_cm_source": ""
+    }
+  },
+  "annotations": {
+    "tester": {
+      "source": "workflow_editor",
+      "modality": "text"
+    }
+  },
+  "session_data": {
+    "version": 1,
+    "status": "idle",
+    "cursor_turn_id": null,
+    "turns": [
+      {
+        "id": "turn_83a700dea597",
+        "status": "completed",
+        "created_at": "2026-09-19T02:09:56.854152+00:00",
+        "user_message": null,
+        "assistant_message": {
+          "text": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。",
+          "created_at": "2026-09-19T02:09:57.186545+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:09:56.982105+00:00",
+            "payload": {
+              "node_id": "1",
+              "node_name": "受付",
+              "previous_node_id": null,
+              "previous_node_name": null,
+              "allow_interrupt": false
+            }
+          }
+        ],
+        "usage": {
+          "llm": {},
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 0
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_83a700dea597",
+          "current_node_id": "1",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_d2631126b864",
+        "status": "completed",
+        "created_at": "2026-09-19T02:09:57.258654+00:00",
+        "user_message": {
+          "text": "こんにちは、注文をお願いします",
+          "created_at": "2026-09-19T02:09:57.258654+00:00"
+        },
+        "assistant_message": {
+          "text": "ありがとうございます。\n\nおでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。\n\nおでこちゃんは、なんばこ、ご希望でしょうか？",
+          "created_at": "2026-09-19T02:09:59.910293+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:09:58.293633+00:00",
+            "payload": {
+              "node_id": "2",
+              "node_name": "商品と数量",
+              "previous_node_id": "1",
+              "previous_node_name": "受付",
+              "allow_interrupt": false
+            }
+          },
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:09:58.294643+00:00",
+            "payload": {
+              "function_name": "move_to_product",
+              "tool_call_id": "call_bKsPeAGTMNwR0aHV5TohwUF2",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:09:58.294690+00:00",
+            "payload": {
+              "function_name": "move_to_product",
+              "tool_call_id": "call_bKsPeAGTMNwR0aHV5TohwUF2",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#12|||gpt-5.5": {
+              "prompt_tokens": 20106,
+              "completion_tokens": 93,
+              "total_tokens": 20199,
+              "cache_read_input_tokens": 18688,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 3
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_d2631126b864",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_bKsPeAGTMNwR0aHV5TohwUF2",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_bKsPeAGTMNwR0aHV5TohwUF2"
+            },
+            {
+              "role": "assistant",
+              "content": "ありがとうございます。\n\nおでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。\n\nおでこちゃんは、なんばこ、ご希望でしょうか？"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_a3ccc0f99115",
+        "status": "completed",
+        "created_at": "2026-09-19T02:09:59.989720+00:00",
+        "user_message": {
+          "text": "おでこちゃんを1箱お願いします",
+          "created_at": "2026-09-19T02:09:59.989720+00:00"
+        },
+        "assistant_message": {
+          "text": "ひとはこの場合は、送料が1,100円かかりますが、よろしいでしょうか。",
+          "created_at": "2026-09-19T02:10:01.333485+00:00"
+        },
+        "events": [],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#13|||gpt-5.5": {
+              "prompt_tokens": 10380,
+              "completion_tokens": 26,
+              "total_tokens": 10406,
+              "cache_read_input_tokens": 9856,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 1
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_a3ccc0f99115",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_bKsPeAGTMNwR0aHV5TohwUF2",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_bKsPeAGTMNwR0aHV5TohwUF2"
+            },
+            {
+              "role": "assistant",
+              "content": "ありがとうございます。\n\nおでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。\n\nおでこちゃんは、なんばこ、ご希望でしょうか？"
+            },
+            {
+              "role": "user",
+              "content": "おでこちゃんを1箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "content": "ひとはこの場合は、送料が1,100円かかりますが、よろしいでしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_2eda953ef99b",
+        "status": "completed",
+        "created_at": "2026-09-19T02:10:01.410440+00:00",
+        "user_message": {
+          "text": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です",
+          "created_at": "2026-09-19T02:10:01.410440+00:00"
+        },
+        "assistant_message": {
+          "text": "恐れ入ります。ひとはこの場合は、送料が1,100円かかりますが、よろしいでしょうか。",
+          "created_at": "2026-09-19T02:10:02.887684+00:00"
+        },
+        "events": [],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#14|||gpt-5.5": {
+              "prompt_tokens": 10446,
+              "completion_tokens": 31,
+              "total_tokens": 10477,
+              "cache_read_input_tokens": 9856,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 1
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_2eda953ef99b",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_bKsPeAGTMNwR0aHV5TohwUF2",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_bKsPeAGTMNwR0aHV5TohwUF2"
+            },
+            {
+              "role": "assistant",
+              "content": "ありがとうございます。\n\nおでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。\n\nおでこちゃんは、なんばこ、ご希望でしょうか？"
+            },
+            {
+              "role": "user",
+              "content": "おでこちゃんを1箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "content": "ひとはこの場合は、送料が1,100円かかりますが、よろしいでしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です"
+            },
+            {
+              "role": "assistant",
+              "content": "恐れ入ります。ひとはこの場合は、送料が1,100円かかりますが、よろしいでしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量",
+              "ほし芋"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_1e2142ad97fa",
+        "status": "completed",
+        "created_at": "2026-09-19T02:10:02.962758+00:00",
+        "user_message": {
+          "text": "はい、それで結構です。以上です、ありがとうございました",
+          "created_at": "2026-09-19T02:10:02.962758+00:00"
+        },
+        "assistant_message": {
+          "text": "ありがとうございます。\n\nそれでは、ひとはこで、承ります。今回おでこちゃんをご注文いただいた方に、おおしまやで長年人気の、もちもち食感のほしいもを、ふたふくろ1,200円で、ご一緒にお入れできます。おでこちゃんだけでも、もちろん大丈夫でございます。いかがいたしましょうか？",
+          "created_at": "2026-09-19T02:10:06.679889+00:00"
+        },
+        "events": [
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:10:03.985949+00:00",
+            "payload": {
+              "function_name": "move_to_hoshiimo",
+              "tool_call_id": "call_WaQtLsBRCevFqFyDMchiBKRq",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:10:04.851120+00:00",
+            "payload": {
+              "node_id": "3",
+              "node_name": "ほし芋",
+              "previous_node_id": "2",
+              "previous_node_name": "商品と数量",
+              "allow_interrupt": false
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:10:04.852103+00:00",
+            "payload": {
+              "function_name": "move_to_hoshiimo",
+              "tool_call_id": "call_WaQtLsBRCevFqFyDMchiBKRq",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#15|||gpt-5.5": {
+              "prompt_tokens": 20613,
+              "completion_tokens": 103,
+              "total_tokens": 20716,
+              "cache_read_input_tokens": 18688,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 4
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_1e2142ad97fa",
+          "current_node_id": "3",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_bKsPeAGTMNwR0aHV5TohwUF2",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_bKsPeAGTMNwR0aHV5TohwUF2"
+            },
+            {
+              "role": "assistant",
+              "content": "ありがとうございます。\n\nおでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。\n\nおでこちゃんは、なんばこ、ご希望でしょうか？"
+            },
+            {
+              "role": "user",
+              "content": "おでこちゃんを1箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "content": "ひとはこの場合は、送料が1,100円かかりますが、よろしいでしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です"
+            },
+            {
+              "role": "assistant",
+              "content": "恐れ入ります。ひとはこの場合は、送料が1,100円かかりますが、よろしいでしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "はい、それで結構です。以上です、ありがとうございました"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_WaQtLsBRCevFqFyDMchiBKRq",
+                  "function": {
+                    "name": "move_to_hoshiimo",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_WaQtLsBRCevFqFyDMchiBKRq"
+            },
+            {
+              "role": "assistant",
+              "content": "ありがとうございます。\n\nそれでは、ひとはこで、承ります。今回おでこちゃんをご注文いただいた方に、おおしまやで長年人気の、もちもち食感のほしいもを、ふたふくろ1,200円で、ご一緒にお入れできます。おでこちゃんだけでも、もちろん大丈夫でございます。いかがいたしましょうか？"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量",
+              "ほし芋"
+            ],
+            "product_variety": "おでこちゃん",
+            "total_quantity_boxes": 1,
+            "tv_cm_source": "",
+            "extracted_variables": {
+              "product_variety": "おでこちゃん",
+              "total_quantity_boxes": 1,
+              "tv_cm_source": ""
+            }
+          },
+          "tool_state": {}
+        }
+      }
+    ],
+    "discarded_future": [],
+    "simulator": {
+      "enabled": false,
+      "config": {}
+    }
+  },
+  "checkpoint": {
+    "version": 1,
+    "anchor_turn_id": "turn_1e2142ad97fa",
+    "current_node_id": "3",
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "こんにちは、注文をお願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_bKsPeAGTMNwR0aHV5TohwUF2",
+            "function": {
+              "name": "move_to_product",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_bKsPeAGTMNwR0aHV5TohwUF2"
+      },
+      {
+        "role": "assistant",
+        "content": "ありがとうございます。\n\nおでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。\n\nお一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。\n\nおでこちゃんは、なんばこ、ご希望でしょうか？"
+      },
+      {
+        "role": "user",
+        "content": "おでこちゃんを1箱お願いします"
+      },
+      {
+        "role": "assistant",
+        "content": "ひとはこの場合は、送料が1,100円かかりますが、よろしいでしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です"
+      },
+      {
+        "role": "assistant",
+        "content": "恐れ入ります。ひとはこの場合は、送料が1,100円かかりますが、よろしいでしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "はい、それで結構です。以上です、ありがとうございました"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_WaQtLsBRCevFqFyDMchiBKRq",
+            "function": {
+              "name": "move_to_hoshiimo",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_WaQtLsBRCevFqFyDMchiBKRq"
+      },
+      {
+        "role": "assistant",
+        "content": "ありがとうございます。\n\nそれでは、ひとはこで、承ります。今回おでこちゃんをご注文いただいた方に、おおしまやで長年人気の、もちもち食感のほしいもを、ふたふくろ1,200円で、ご一緒にお入れできます。おでこちゃんだけでも、もちろん大丈夫でございます。いかがいたしましょうか？"
+      }
+    ],
+    "gathered_context": {
+      "nodes_visited": [
+        "受付",
+        "商品と数量",
+        "ほし芋"
+      ],
+      "product_variety": "おでこちゃん",
+      "total_quantity_boxes": 1,
+      "tv_cm_source": "",
+      "extracted_variables": {
+        "product_variety": "おでこちゃん",
+        "total_quantity_boxes": 1,
+        "tv_cm_source": ""
+      }
+    },
+    "tool_state": {}
+  },
+  "created_at": "2026-09-19T02:09:56.850825Z",
+  "updated_at": "2026-09-19T02:10:06.683666Z"
+}

@@ -1,0 +1,1017 @@
+{
+  "workflow_run_id": 783,
+  "workflow_id": 19,
+  "name": "R0014-old-run1-19",
+  "mode": "textchat",
+  "state": "running",
+  "is_completed": false,
+  "revision": 10,
+  "initial_context": {
+    "runtime_configuration": {
+      "llm_provider": "openai",
+      "llm_model": "gpt-5.6-luna"
+    },
+    "caller_name": "",
+    "existing_order": {},
+    "greeting_text": ""
+  },
+  "gathered_context": {
+    "nodes_visited": [
+      "受付",
+      "乗車場所",
+      "空車検索"
+    ],
+    "pickup_location": "熊本駅",
+    "extracted_variables": {
+      "pickup_location": "熊本駅"
+    }
+  },
+  "annotations": {
+    "tester": {
+      "source": "workflow_editor",
+      "modality": "text"
+    }
+  },
+  "session_data": {
+    "version": 1,
+    "status": "idle",
+    "cursor_turn_id": null,
+    "turns": [
+      {
+        "id": "turn_9ba298f8d8eb",
+        "status": "completed",
+        "created_at": "2026-09-19T02:09:44.202399+00:00",
+        "user_message": null,
+        "assistant_message": {
+          "text": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。",
+          "created_at": "2026-09-19T02:09:44.562417+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:09:44.348936+00:00",
+            "payload": {
+              "node_id": "1",
+              "node_name": "受付",
+              "previous_node_id": null,
+              "previous_node_name": null,
+              "allow_interrupt": false
+            }
+          }
+        ],
+        "usage": {
+          "llm": {},
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 0
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_9ba298f8d8eb",
+          "current_node_id": "1",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "乗車場所"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_cb205bb4c5e5",
+        "status": "completed",
+        "created_at": "2026-09-19T02:09:44.632484+00:00",
+        "user_message": {
+          "text": "タクシーをお願いします",
+          "created_at": "2026-09-19T02:09:44.632484+00:00"
+        },
+        "assistant_message": {
+          "text": "かしこまりました。お迎えに上がる場所を教えていただけますか。",
+          "created_at": "2026-09-19T02:09:46.981533+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:09:45.995202+00:00",
+            "payload": {
+              "node_id": "2",
+              "node_name": "乗車場所",
+              "previous_node_id": "1",
+              "previous_node_name": "受付",
+              "allow_interrupt": false
+            }
+          },
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:09:45.996904+00:00",
+            "payload": {
+              "function_name": "move_to_pickup",
+              "tool_call_id": "call_GmjETtUXTnjCl0H72Kc47T1Q",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:09:46.003349+00:00",
+            "payload": {
+              "function_name": "move_to_pickup",
+              "tool_call_id": "call_GmjETtUXTnjCl0H72Kc47T1Q",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#6|||gpt-5.6-luna": {
+              "prompt_tokens": 15431,
+              "completion_tokens": 18,
+              "total_tokens": 15449,
+              "cache_read_input_tokens": 15425,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_cb205bb4c5e5",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "タクシーをお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_GmjETtUXTnjCl0H72Kc47T1Q",
+                  "function": {
+                    "name": "move_to_pickup",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_GmjETtUXTnjCl0H72Kc47T1Q"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "乗車場所"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_22f315a19afe",
+        "status": "completed",
+        "created_at": "2026-09-19T02:09:47.056746+00:00",
+        "user_message": {
+          "text": "熊本駅からお願いします",
+          "created_at": "2026-09-19T02:09:47.056746+00:00"
+        },
+        "assistant_message": {
+          "text": "少々お待ちください。\n\nお迎えの場所は熊本駅でよろしいでしょうか。",
+          "created_at": "2026-09-19T02:09:49.004294+00:00"
+        },
+        "events": [
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:09:47.955292+00:00",
+            "payload": {
+              "function_name": "taxi_booking",
+              "tool_call_id": "call_YwPV4rmFuIqomxEUzWjInLcP",
+              "arguments": {
+                "action": "get_best_match_address",
+                "location": "熊本駅"
+              }
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:09:47.964811+00:00",
+            "payload": {
+              "function_name": "taxi_booking",
+              "tool_call_id": "call_YwPV4rmFuIqomxEUzWjInLcP",
+              "result": {
+                "status": "success",
+                "status_code": 200,
+                "data": {
+                  "is_within_kumamoto_city_limits": true,
+                  "is_within_service_area": true,
+                  "best_match_address": {
+                    "place_id": "ChIJf2Sbz1j0QDUREo0XscKeT7U",
+                    "standard_address_jp": "熊本市西区春日",
+                    "location_name_jp": "熊本駅",
+                    "standard_address_en": "Kasuga, Nishi Ward, Kumamoto",
+                    "location_name_en": "熊本駅",
+                    "lonlat": [
+                      130.6899154,
+                      32.7901933
+                    ],
+                    "ward": "西区",
+                    "prefecture": "熊本県",
+                    "is_within_kumamoto_city_limits": true,
+                    "is_within_service_area": true,
+                    "nearby_landmarks_jp": [
+                      "熊本駅前の先",
+                      "熊本駅前の先",
+                      "ワン・ステーションホテル熊本の先"
+                    ],
+                    "nearby_landmarks_en": [
+                      "down the road from Kumamoto Sta.",
+                      "down the road from Kumamoto Station",
+                      "down the road from ONE STATION HOTEL KUMAMOTO"
+                    ],
+                    "nearby_landmarks": [
+                      {
+                        "name_jp": "熊本駅前",
+                        "name_en": "Kumamoto Sta.",
+                        "relationship": "DOWN_THE_ROAD",
+                        "distance_m": 51
+                      },
+                      {
+                        "name_jp": "熊本駅前",
+                        "name_en": "Kumamoto Station",
+                        "relationship": "DOWN_THE_ROAD",
+                        "distance_m": 69
+                      },
+                      {
+                        "name_jp": "ワン・ステーションホテル熊本",
+                        "name_en": "ONE STATION HOTEL KUMAMOTO",
+                        "relationship": "DOWN_THE_ROAD",
+                        "distance_m": 96
+                      }
+                    ]
+                  },
+                  "candidate_addresses": [
+                    {
+                      "place_id": "ChIJTSX_wFj0QDUR39wQnvZyLoM",
+                      "standard_address_jp": "熊本市西区春日3丁目15-1",
+                      "location_name_jp": "熊本駅",
+                      "standard_address_en": "3-chōme-15-1 Kasuga, Nishi Ward, Kumamoto",
+                      "location_name_en": "Kumamoto Station",
+                      "lonlat": [
+                        130.68851279999998,
+                        32.790383
+                      ],
+                      "ward": "西区",
+                      "prefecture": "熊本県",
+                      "is_within_kumamoto_city_limits": true,
+                      "is_within_service_area": true,
+                      "nearby_landmarks_jp": [],
+                      "nearby_landmarks_en": [],
+                      "nearby_landmarks": []
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#7|||gpt-5.6-luna": {
+              "prompt_tokens": 14664,
+              "completion_tokens": 46,
+              "total_tokens": 14710,
+              "cache_read_input_tokens": 14658,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_22f315a19afe",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "タクシーをお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_GmjETtUXTnjCl0H72Kc47T1Q",
+                  "function": {
+                    "name": "move_to_pickup",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_GmjETtUXTnjCl0H72Kc47T1Q"
+            },
+            {
+              "role": "user",
+              "content": "熊本駅からお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_YwPV4rmFuIqomxEUzWjInLcP",
+                  "function": {
+                    "name": "taxi_booking",
+                    "arguments": "{\"action\": \"get_best_match_address\", \"location\": \"熊本駅\"}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"success\", \"status_code\": 200, \"data\": {\"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJf2Sbz1j0QDUREo0XscKeT7U\", \"standard_address_jp\": \"熊本市西区春日\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"熊本駅\", \"lonlat\": [130.6899154, 32.7901933], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [\"熊本駅前の先\", \"熊本駅前の先\", \"ワン・ステーションホテル熊本の先\"], \"nearby_landmarks_en\": [\"down the road from Kumamoto Sta.\", \"down the road from Kumamoto Station\", \"down the road from ONE STATION HOTEL KUMAMOTO\"], \"nearby_landmarks\": [{\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Sta.\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 51}, {\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Station\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 69}, {\"name_jp\": \"ワン・ステーションホテル熊本\", \"name_en\": \"ONE STATION HOTEL KUMAMOTO\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 96}]}, \"candidate_addresses\": [{\"place_id\": \"ChIJTSX_wFj0QDUR39wQnvZyLoM\", \"standard_address_jp\": \"熊本市西区春日3丁目15-1\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"3-chōme-15-1 Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"Kumamoto Station\", \"lonlat\": [130.68851279999998, 32.790383], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}]}}",
+              "tool_call_id": "call_YwPV4rmFuIqomxEUzWjInLcP"
+            },
+            {
+              "role": "assistant",
+              "content": "お迎えの場所は熊本駅でよろしいでしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "乗車場所"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_f69684418c72",
+        "status": "completed",
+        "created_at": "2026-09-19T02:09:49.074891+00:00",
+        "user_message": {
+          "text": "熊本空港までお願いします",
+          "created_at": "2026-09-19T02:09:49.074891+00:00"
+        },
+        "assistant_message": {
+          "text": "少々お待ちください。\n\nお迎えの場所は熊本駅、行き先は熊本空港でよろしいでしょうか。",
+          "created_at": "2026-09-19T02:09:50.919781+00:00"
+        },
+        "events": [
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:09:49.937294+00:00",
+            "payload": {
+              "function_name": "taxi_booking",
+              "tool_call_id": "call_SZj9ZM6I01aya6Aw7uUoIT96",
+              "arguments": {
+                "action": "get_best_match_address",
+                "location": "熊本駅",
+                "dropoff": "熊本空港まで"
+              }
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:09:49.947565+00:00",
+            "payload": {
+              "function_name": "taxi_booking",
+              "tool_call_id": "call_SZj9ZM6I01aya6Aw7uUoIT96",
+              "result": {
+                "status": "success",
+                "status_code": 200,
+                "data": {
+                  "pickup": {
+                    "is_within_kumamoto_city_limits": true,
+                    "is_within_service_area": true,
+                    "best_match_address": {
+                      "place_id": "ChIJf2Sbz1j0QDUREo0XscKeT7U",
+                      "standard_address_jp": "熊本市西区春日",
+                      "location_name_jp": "熊本駅",
+                      "standard_address_en": "Kasuga, Nishi Ward, Kumamoto",
+                      "location_name_en": "熊本駅",
+                      "lonlat": [
+                        130.6899154,
+                        32.7901933
+                      ],
+                      "ward": "西区",
+                      "prefecture": "熊本県",
+                      "is_within_kumamoto_city_limits": true,
+                      "is_within_service_area": true,
+                      "nearby_landmarks_jp": [
+                        "熊本駅前の先",
+                        "熊本駅前の先",
+                        "ワン・ステーションホテル熊本の先"
+                      ],
+                      "nearby_landmarks_en": [
+                        "down the road from Kumamoto Sta.",
+                        "down the road from Kumamoto Station",
+                        "down the road from ONE STATION HOTEL KUMAMOTO"
+                      ],
+                      "nearby_landmarks": [
+                        {
+                          "name_jp": "熊本駅前",
+                          "name_en": "Kumamoto Sta.",
+                          "relationship": "DOWN_THE_ROAD",
+                          "distance_m": 51
+                        },
+                        {
+                          "name_jp": "熊本駅前",
+                          "name_en": "Kumamoto Station",
+                          "relationship": "DOWN_THE_ROAD",
+                          "distance_m": 69
+                        },
+                        {
+                          "name_jp": "ワン・ステーションホテル熊本",
+                          "name_en": "ONE STATION HOTEL KUMAMOTO",
+                          "relationship": "DOWN_THE_ROAD",
+                          "distance_m": 96
+                        }
+                      ]
+                    },
+                    "candidate_addresses": [
+                      {
+                        "place_id": "ChIJTSX_wFj0QDUR39wQnvZyLoM",
+                        "standard_address_jp": "熊本市西区春日3丁目15-1",
+                        "location_name_jp": "熊本駅",
+                        "standard_address_en": "3-chōme-15-1 Kasuga, Nishi Ward, Kumamoto",
+                        "location_name_en": "Kumamoto Station",
+                        "lonlat": [
+                          130.68851279999998,
+                          32.790383
+                        ],
+                        "ward": "西区",
+                        "prefecture": "熊本県",
+                        "is_within_kumamoto_city_limits": true,
+                        "is_within_service_area": true,
+                        "nearby_landmarks_jp": [],
+                        "nearby_landmarks_en": [],
+                        "nearby_landmarks": []
+                      }
+                    ]
+                  },
+                  "dropoff": {
+                    "is_within_kumamoto_city_limits": false,
+                    "is_within_service_area": true,
+                    "best_match_address": {
+                      "place_id": "ChIJVZApfIrlQDUR9e4ThFr9T-k",
+                      "standard_address_jp": "益城町小谷1802-2",
+                      "location_name_jp": "熊本空港（阿蘇くまもと空港）",
+                      "standard_address_en": "1802-2 Oyatsu, Mashiki",
+                      "location_name_en": "Kumamoto Airport",
+                      "lonlat": [
+                        130.85897789999999,
+                        32.8349978
+                      ],
+                      "ward": "",
+                      "prefecture": "熊本県",
+                      "is_within_kumamoto_city_limits": false,
+                      "is_within_service_area": true,
+                      "nearby_landmarks_jp": [],
+                      "nearby_landmarks_en": [],
+                      "nearby_landmarks": []
+                    },
+                    "candidate_addresses": []
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#8|||gpt-5.6-luna": {
+              "prompt_tokens": 16127,
+              "completion_tokens": 64,
+              "total_tokens": 16191,
+              "cache_read_input_tokens": 16121,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_f69684418c72",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "タクシーをお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_GmjETtUXTnjCl0H72Kc47T1Q",
+                  "function": {
+                    "name": "move_to_pickup",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_GmjETtUXTnjCl0H72Kc47T1Q"
+            },
+            {
+              "role": "user",
+              "content": "熊本駅からお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_YwPV4rmFuIqomxEUzWjInLcP",
+                  "function": {
+                    "name": "taxi_booking",
+                    "arguments": "{\"action\": \"get_best_match_address\", \"location\": \"熊本駅\"}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"success\", \"status_code\": 200, \"data\": {\"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJf2Sbz1j0QDUREo0XscKeT7U\", \"standard_address_jp\": \"熊本市西区春日\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"熊本駅\", \"lonlat\": [130.6899154, 32.7901933], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [\"熊本駅前の先\", \"熊本駅前の先\", \"ワン・ステーションホテル熊本の先\"], \"nearby_landmarks_en\": [\"down the road from Kumamoto Sta.\", \"down the road from Kumamoto Station\", \"down the road from ONE STATION HOTEL KUMAMOTO\"], \"nearby_landmarks\": [{\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Sta.\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 51}, {\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Station\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 69}, {\"name_jp\": \"ワン・ステーションホテル熊本\", \"name_en\": \"ONE STATION HOTEL KUMAMOTO\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 96}]}, \"candidate_addresses\": [{\"place_id\": \"ChIJTSX_wFj0QDUR39wQnvZyLoM\", \"standard_address_jp\": \"熊本市西区春日3丁目15-1\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"3-chōme-15-1 Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"Kumamoto Station\", \"lonlat\": [130.68851279999998, 32.790383], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}]}}",
+              "tool_call_id": "call_YwPV4rmFuIqomxEUzWjInLcP"
+            },
+            {
+              "role": "assistant",
+              "content": "お迎えの場所は熊本駅でよろしいでしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "熊本空港までお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_SZj9ZM6I01aya6Aw7uUoIT96",
+                  "function": {
+                    "name": "taxi_booking",
+                    "arguments": "{\"action\": \"get_best_match_address\", \"location\": \"熊本駅\", \"dropoff\": \"熊本空港まで\"}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"success\", \"status_code\": 200, \"data\": {\"pickup\": {\"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJf2Sbz1j0QDUREo0XscKeT7U\", \"standard_address_jp\": \"熊本市西区春日\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"熊本駅\", \"lonlat\": [130.6899154, 32.7901933], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [\"熊本駅前の先\", \"熊本駅前の先\", \"ワン・ステーションホテル熊本の先\"], \"nearby_landmarks_en\": [\"down the road from Kumamoto Sta.\", \"down the road from Kumamoto Station\", \"down the road from ONE STATION HOTEL KUMAMOTO\"], \"nearby_landmarks\": [{\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Sta.\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 51}, {\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Station\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 69}, {\"name_jp\": \"ワン・ステーションホテル熊本\", \"name_en\": \"ONE STATION HOTEL KUMAMOTO\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 96}]}, \"candidate_addresses\": [{\"place_id\": \"ChIJTSX_wFj0QDUR39wQnvZyLoM\", \"standard_address_jp\": \"熊本市西区春日3丁目15-1\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"3-chōme-15-1 Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"Kumamoto Station\", \"lonlat\": [130.68851279999998, 32.790383], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}]}, \"dropoff\": {\"is_within_kumamoto_city_limits\": false, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJVZApfIrlQDUR9e4ThFr9T-k\", \"standard_address_jp\": \"益城町小谷1802-2\", \"location_name_jp\": \"熊本空港（阿蘇くまもと空港）\", \"standard_address_en\": \"1802-2 Oyatsu, Mashiki\", \"location_name_en\": \"Kumamoto Airport\", \"lonlat\": [130.85897789999999, 32.8349978], \"ward\": \"\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": false, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}, \"candidate_addresses\": []}}}",
+              "tool_call_id": "call_SZj9ZM6I01aya6Aw7uUoIT96"
+            },
+            {
+              "role": "assistant",
+              "content": "お迎えの場所は熊本駅、行き先は熊本空港でよろしいでしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "乗車場所",
+              "空車検索"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_6052830603fe",
+        "status": "completed",
+        "created_at": "2026-09-19T02:09:50.990607+00:00",
+        "user_message": {
+          "text": "はい、それでお願いします",
+          "created_at": "2026-09-19T02:09:50.990607+00:00"
+        },
+        "assistant_message": {
+          "text": "少々お待ちください。\n\nお待たせいたしました。近くに空車がございます。およそきゅうふんでお迎えに上がれます。こちらで手配してよろしいでしょうか。",
+          "created_at": "2026-09-19T02:09:55.427778+00:00"
+        },
+        "events": [
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:09:52.059181+00:00",
+            "payload": {
+              "function_name": "move_to_search",
+              "tool_call_id": "call_9fKO6Ye7XZtMYrIDGcqxe0mY",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T02:09:53.031601+00:00",
+            "payload": {
+              "node_id": "4",
+              "node_name": "空車検索",
+              "previous_node_id": "2",
+              "previous_node_name": "乗車場所",
+              "allow_interrupt": false
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:09:53.040272+00:00",
+            "payload": {
+              "function_name": "move_to_search",
+              "tool_call_id": "call_9fKO6Ye7XZtMYrIDGcqxe0mY",
+              "result": {
+                "status": "done"
+              }
+            }
+          },
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T02:09:54.095419+00:00",
+            "payload": {
+              "function_name": "taxi_booking",
+              "tool_call_id": "call_Y0GLeBKX1yba1ibq48K1N3xw",
+              "arguments": {
+                "action": "get_best_fit_taxi",
+                "pickup": "熊本駅",
+                "dropoff": "熊本空港（阿蘇くまもと空港）",
+                "pickup_place_id": "ChIJf2Sbz1j0QDUREo0XscKeT7U",
+                "dropoff_place_id": "ChIJVZApfIrlQDUR9e4ThFr9T-k"
+              }
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T02:09:54.105770+00:00",
+            "payload": {
+              "function_name": "taxi_booking",
+              "tool_call_id": "call_Y0GLeBKX1yba1ibq48K1N3xw",
+              "result": {
+                "status": "success",
+                "status_code": 200,
+                "data": {
+                  "vacant_taxis_nearby": [],
+                  "best_fit_taxi": {
+                    "available": true,
+                    "estimated_mins_to_pickup": 9
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#9|||gpt-5.6-luna": {
+              "prompt_tokens": 25935,
+              "completion_tokens": 162,
+              "total_tokens": 26097,
+              "cache_read_input_tokens": 25770,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 4
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_6052830603fe",
+          "current_node_id": "4",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "タクシーをお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_GmjETtUXTnjCl0H72Kc47T1Q",
+                  "function": {
+                    "name": "move_to_pickup",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_GmjETtUXTnjCl0H72Kc47T1Q"
+            },
+            {
+              "role": "user",
+              "content": "熊本駅からお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_YwPV4rmFuIqomxEUzWjInLcP",
+                  "function": {
+                    "name": "taxi_booking",
+                    "arguments": "{\"action\": \"get_best_match_address\", \"location\": \"熊本駅\"}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"success\", \"status_code\": 200, \"data\": {\"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJf2Sbz1j0QDUREo0XscKeT7U\", \"standard_address_jp\": \"熊本市西区春日\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"熊本駅\", \"lonlat\": [130.6899154, 32.7901933], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [\"熊本駅前の先\", \"熊本駅前の先\", \"ワン・ステーションホテル熊本の先\"], \"nearby_landmarks_en\": [\"down the road from Kumamoto Sta.\", \"down the road from Kumamoto Station\", \"down the road from ONE STATION HOTEL KUMAMOTO\"], \"nearby_landmarks\": [{\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Sta.\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 51}, {\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Station\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 69}, {\"name_jp\": \"ワン・ステーションホテル熊本\", \"name_en\": \"ONE STATION HOTEL KUMAMOTO\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 96}]}, \"candidate_addresses\": [{\"place_id\": \"ChIJTSX_wFj0QDUR39wQnvZyLoM\", \"standard_address_jp\": \"熊本市西区春日3丁目15-1\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"3-chōme-15-1 Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"Kumamoto Station\", \"lonlat\": [130.68851279999998, 32.790383], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}]}}",
+              "tool_call_id": "call_YwPV4rmFuIqomxEUzWjInLcP"
+            },
+            {
+              "role": "assistant",
+              "content": "お迎えの場所は熊本駅でよろしいでしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "熊本空港までお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_SZj9ZM6I01aya6Aw7uUoIT96",
+                  "function": {
+                    "name": "taxi_booking",
+                    "arguments": "{\"action\": \"get_best_match_address\", \"location\": \"熊本駅\", \"dropoff\": \"熊本空港まで\"}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"success\", \"status_code\": 200, \"data\": {\"pickup\": {\"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJf2Sbz1j0QDUREo0XscKeT7U\", \"standard_address_jp\": \"熊本市西区春日\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"熊本駅\", \"lonlat\": [130.6899154, 32.7901933], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [\"熊本駅前の先\", \"熊本駅前の先\", \"ワン・ステーションホテル熊本の先\"], \"nearby_landmarks_en\": [\"down the road from Kumamoto Sta.\", \"down the road from Kumamoto Station\", \"down the road from ONE STATION HOTEL KUMAMOTO\"], \"nearby_landmarks\": [{\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Sta.\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 51}, {\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Station\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 69}, {\"name_jp\": \"ワン・ステーションホテル熊本\", \"name_en\": \"ONE STATION HOTEL KUMAMOTO\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 96}]}, \"candidate_addresses\": [{\"place_id\": \"ChIJTSX_wFj0QDUR39wQnvZyLoM\", \"standard_address_jp\": \"熊本市西区春日3丁目15-1\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"3-chōme-15-1 Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"Kumamoto Station\", \"lonlat\": [130.68851279999998, 32.790383], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}]}, \"dropoff\": {\"is_within_kumamoto_city_limits\": false, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJVZApfIrlQDUR9e4ThFr9T-k\", \"standard_address_jp\": \"益城町小谷1802-2\", \"location_name_jp\": \"熊本空港（阿蘇くまもと空港）\", \"standard_address_en\": \"1802-2 Oyatsu, Mashiki\", \"location_name_en\": \"Kumamoto Airport\", \"lonlat\": [130.85897789999999, 32.8349978], \"ward\": \"\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": false, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}, \"candidate_addresses\": []}}}",
+              "tool_call_id": "call_SZj9ZM6I01aya6Aw7uUoIT96"
+            },
+            {
+              "role": "assistant",
+              "content": "お迎えの場所は熊本駅、行き先は熊本空港でよろしいでしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "はい、それでお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_9fKO6Ye7XZtMYrIDGcqxe0mY",
+                  "function": {
+                    "name": "move_to_search",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_9fKO6Ye7XZtMYrIDGcqxe0mY"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_Y0GLeBKX1yba1ibq48K1N3xw",
+                  "function": {
+                    "name": "taxi_booking",
+                    "arguments": "{\"action\": \"get_best_fit_taxi\", \"pickup\": \"熊本駅\", \"dropoff\": \"熊本空港（阿蘇くまもと空港）\", \"pickup_place_id\": \"ChIJf2Sbz1j0QDUREo0XscKeT7U\", \"dropoff_place_id\": \"ChIJVZApfIrlQDUR9e4ThFr9T-k\"}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"success\", \"status_code\": 200, \"data\": {\"vacant_taxis_nearby\": [], \"best_fit_taxi\": {\"available\": true, \"estimated_mins_to_pickup\": 9}}}",
+              "tool_call_id": "call_Y0GLeBKX1yba1ibq48K1N3xw"
+            },
+            {
+              "role": "assistant",
+              "content": "お待たせいたしました。近くに空車がございます。およそきゅうふんでお迎えに上がれます。こちらで手配してよろしいでしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "乗車場所",
+              "空車検索"
+            ],
+            "pickup_location": "熊本駅",
+            "extracted_variables": {
+              "pickup_location": "熊本駅"
+            }
+          },
+          "tool_state": {}
+        }
+      }
+    ],
+    "discarded_future": [],
+    "simulator": {
+      "enabled": false,
+      "config": {}
+    }
+  },
+  "checkpoint": {
+    "version": 1,
+    "anchor_turn_id": "turn_6052830603fe",
+    "current_node_id": "4",
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "こんにちは、お電話ありがとうございます。クマこう観光タクシーでございます。本日はどのようなご用件でしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "タクシーをお願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_GmjETtUXTnjCl0H72Kc47T1Q",
+            "function": {
+              "name": "move_to_pickup",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_GmjETtUXTnjCl0H72Kc47T1Q"
+      },
+      {
+        "role": "user",
+        "content": "熊本駅からお願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_YwPV4rmFuIqomxEUzWjInLcP",
+            "function": {
+              "name": "taxi_booking",
+              "arguments": "{\"action\": \"get_best_match_address\", \"location\": \"熊本駅\"}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"success\", \"status_code\": 200, \"data\": {\"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJf2Sbz1j0QDUREo0XscKeT7U\", \"standard_address_jp\": \"熊本市西区春日\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"熊本駅\", \"lonlat\": [130.6899154, 32.7901933], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [\"熊本駅前の先\", \"熊本駅前の先\", \"ワン・ステーションホテル熊本の先\"], \"nearby_landmarks_en\": [\"down the road from Kumamoto Sta.\", \"down the road from Kumamoto Station\", \"down the road from ONE STATION HOTEL KUMAMOTO\"], \"nearby_landmarks\": [{\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Sta.\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 51}, {\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Station\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 69}, {\"name_jp\": \"ワン・ステーションホテル熊本\", \"name_en\": \"ONE STATION HOTEL KUMAMOTO\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 96}]}, \"candidate_addresses\": [{\"place_id\": \"ChIJTSX_wFj0QDUR39wQnvZyLoM\", \"standard_address_jp\": \"熊本市西区春日3丁目15-1\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"3-chōme-15-1 Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"Kumamoto Station\", \"lonlat\": [130.68851279999998, 32.790383], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}]}}",
+        "tool_call_id": "call_YwPV4rmFuIqomxEUzWjInLcP"
+      },
+      {
+        "role": "assistant",
+        "content": "お迎えの場所は熊本駅でよろしいでしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "熊本空港までお願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_SZj9ZM6I01aya6Aw7uUoIT96",
+            "function": {
+              "name": "taxi_booking",
+              "arguments": "{\"action\": \"get_best_match_address\", \"location\": \"熊本駅\", \"dropoff\": \"熊本空港まで\"}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"success\", \"status_code\": 200, \"data\": {\"pickup\": {\"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJf2Sbz1j0QDUREo0XscKeT7U\", \"standard_address_jp\": \"熊本市西区春日\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"熊本駅\", \"lonlat\": [130.6899154, 32.7901933], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [\"熊本駅前の先\", \"熊本駅前の先\", \"ワン・ステーションホテル熊本の先\"], \"nearby_landmarks_en\": [\"down the road from Kumamoto Sta.\", \"down the road from Kumamoto Station\", \"down the road from ONE STATION HOTEL KUMAMOTO\"], \"nearby_landmarks\": [{\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Sta.\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 51}, {\"name_jp\": \"熊本駅前\", \"name_en\": \"Kumamoto Station\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 69}, {\"name_jp\": \"ワン・ステーションホテル熊本\", \"name_en\": \"ONE STATION HOTEL KUMAMOTO\", \"relationship\": \"DOWN_THE_ROAD\", \"distance_m\": 96}]}, \"candidate_addresses\": [{\"place_id\": \"ChIJTSX_wFj0QDUR39wQnvZyLoM\", \"standard_address_jp\": \"熊本市西区春日3丁目15-1\", \"location_name_jp\": \"熊本駅\", \"standard_address_en\": \"3-chōme-15-1 Kasuga, Nishi Ward, Kumamoto\", \"location_name_en\": \"Kumamoto Station\", \"lonlat\": [130.68851279999998, 32.790383], \"ward\": \"西区\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": true, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}]}, \"dropoff\": {\"is_within_kumamoto_city_limits\": false, \"is_within_service_area\": true, \"best_match_address\": {\"place_id\": \"ChIJVZApfIrlQDUR9e4ThFr9T-k\", \"standard_address_jp\": \"益城町小谷1802-2\", \"location_name_jp\": \"熊本空港（阿蘇くまもと空港）\", \"standard_address_en\": \"1802-2 Oyatsu, Mashiki\", \"location_name_en\": \"Kumamoto Airport\", \"lonlat\": [130.85897789999999, 32.8349978], \"ward\": \"\", \"prefecture\": \"熊本県\", \"is_within_kumamoto_city_limits\": false, \"is_within_service_area\": true, \"nearby_landmarks_jp\": [], \"nearby_landmarks_en\": [], \"nearby_landmarks\": []}, \"candidate_addresses\": []}}}",
+        "tool_call_id": "call_SZj9ZM6I01aya6Aw7uUoIT96"
+      },
+      {
+        "role": "assistant",
+        "content": "お迎えの場所は熊本駅、行き先は熊本空港でよろしいでしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "はい、それでお願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_9fKO6Ye7XZtMYrIDGcqxe0mY",
+            "function": {
+              "name": "move_to_search",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_9fKO6Ye7XZtMYrIDGcqxe0mY"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_Y0GLeBKX1yba1ibq48K1N3xw",
+            "function": {
+              "name": "taxi_booking",
+              "arguments": "{\"action\": \"get_best_fit_taxi\", \"pickup\": \"熊本駅\", \"dropoff\": \"熊本空港（阿蘇くまもと空港）\", \"pickup_place_id\": \"ChIJf2Sbz1j0QDUREo0XscKeT7U\", \"dropoff_place_id\": \"ChIJVZApfIrlQDUR9e4ThFr9T-k\"}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"success\", \"status_code\": 200, \"data\": {\"vacant_taxis_nearby\": [], \"best_fit_taxi\": {\"available\": true, \"estimated_mins_to_pickup\": 9}}}",
+        "tool_call_id": "call_Y0GLeBKX1yba1ibq48K1N3xw"
+      },
+      {
+        "role": "assistant",
+        "content": "お待たせいたしました。近くに空車がございます。およそきゅうふんでお迎えに上がれます。こちらで手配してよろしいでしょうか。"
+      }
+    ],
+    "gathered_context": {
+      "nodes_visited": [
+        "受付",
+        "乗車場所",
+        "空車検索"
+      ],
+      "pickup_location": "熊本駅",
+      "extracted_variables": {
+        "pickup_location": "熊本駅"
+      }
+    },
+    "tool_state": {}
+  },
+  "created_at": "2026-09-19T02:09:44.197877Z",
+  "updated_at": "2026-09-19T02:09:55.431967Z"
+}
