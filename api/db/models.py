@@ -1526,21 +1526,14 @@ class KnowledgeBaseChunkModel(Base):
         Index(
             "ix_kb_chunks_embedding_model", "embedding_model"
         ),  # For filtering by model
-        # Vector similarity search index.
-        #
-        # HNSW, not IVFFlat: IVFFlat is a *trained* index whose centroids are computed
-        # from the rows present when it is built, and this index is created by a
-        # migration against an empty table. Its centroids therefore describe nothing,
-        # and recall collapses silently once the planner starts using it (measured at
-        # 42% on 10k vectors). HNSW has no training step — the graph is built
-        # incrementally as rows are inserted — so building it on an empty table is
-        # correct, and no rebuild is ever needed after a knowledge base import.
-        #
-        # Search-time recall is set per query in knowledge_base_client, not here.
+        # Vector similarity search index (using IVFFlat or HNSW)
+        # IVFFlat is good for datasets with 10k-1M vectors
+        # HNSW is better for larger datasets but uses more memory
         Index(
-            "ix_kb_chunks_embedding_hnsw",
+            "ix_kb_chunks_embedding_ivfflat",
             "embedding",
-            postgresql_using="hnsw",
+            postgresql_using="ivfflat",
+            postgresql_with={"lists": 100},  # Adjust based on dataset size
             postgresql_ops={"embedding": "vector_cosine_ops"},
         ),
     )
