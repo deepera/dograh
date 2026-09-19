@@ -1,0 +1,103 @@
+{
+  "workflow_run_id": 779,
+  "workflow_id": 5,
+  "name": "R0014-baseline-5",
+  "mode": "textchat",
+  "state": "running",
+  "is_completed": false,
+  "revision": 2,
+  "initial_context": {
+    "runtime_configuration": {
+      "llm_provider": "openai",
+      "llm_model": "gpt-5.5"
+    }
+  },
+  "gathered_context": {
+    "nodes_visited": [
+      "受付"
+    ]
+  },
+  "annotations": {
+    "tester": {
+      "source": "workflow_editor",
+      "modality": "text"
+    }
+  },
+  "session_data": {
+    "version": 1,
+    "status": "idle",
+    "cursor_turn_id": null,
+    "turns": [
+      {
+        "id": "turn_ef889389f247",
+        "status": "completed",
+        "created_at": "2026-09-19T01:33:54.179470+00:00",
+        "user_message": null,
+        "assistant_message": {
+          "text": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。",
+          "created_at": "2026-09-19T01:33:54.499862+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T01:33:54.295788+00:00",
+            "payload": {
+              "node_id": "1",
+              "node_name": "受付",
+              "previous_node_id": null,
+              "previous_node_name": null,
+              "allow_interrupt": false
+            }
+          }
+        ],
+        "usage": {
+          "llm": {},
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 0
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_ef889389f247",
+          "current_node_id": "1",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付"
+            ]
+          },
+          "tool_state": {}
+        }
+      }
+    ],
+    "discarded_future": [],
+    "simulator": {
+      "enabled": false,
+      "config": {}
+    }
+  },
+  "checkpoint": {
+    "version": 1,
+    "anchor_turn_id": "turn_ef889389f247",
+    "current_node_id": "1",
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。"
+      }
+    ],
+    "gathered_context": {
+      "nodes_visited": [
+        "受付"
+      ]
+    },
+    "tool_state": {}
+  },
+  "created_at": "2026-09-19T01:33:54.175562Z",
+  "updated_at": "2026-09-19T01:33:54.502488Z"
+}

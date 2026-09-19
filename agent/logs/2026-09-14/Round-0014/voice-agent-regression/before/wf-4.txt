@@ -1,0 +1,7 @@
+==> chat   environment: test   (http://127.0.0.1:8000/api/v1)
+  warning: workflow 4 has an unpublished draft — text chat runs the draft, the phone runs the published version
+A: お電話ありがとうございます。ベリーガーデン、うけつけ、AIアシスタントのあおいでございます。ほんじつはいちごのご注文でしょうか。
+U: こんにちは、よろしくお願いします
+A: いちごですね。ありがとうございます。いちごは、朝摘みの完熟したものを、大粒から中粒まで混合で、1箱およそ1キロ、お詰めしております。お一箱1,990円、2箱以上で送料無料でございます。お一人様3箱までお受けできます。いちごは、なんばこ、ご希望でしょうか。
+   -> move_to_product({})
+# run 769, 2 turns, state completed

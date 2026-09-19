@@ -1,0 +1,601 @@
+{
+  "workflow_run_id": 780,
+  "workflow_id": 11,
+  "name": "R0014-baseline-11",
+  "mode": "textchat",
+  "state": "running",
+  "is_completed": false,
+  "revision": 10,
+  "initial_context": {
+    "runtime_configuration": {
+      "llm_provider": "openai",
+      "llm_model": "gpt-5.5"
+    }
+  },
+  "gathered_context": {
+    "nodes_visited": [
+      "受付",
+      "ご注文内容"
+    ]
+  },
+  "annotations": {
+    "tester": {
+      "source": "workflow_editor",
+      "modality": "text"
+    }
+  },
+  "session_data": {
+    "version": 1,
+    "status": "idle",
+    "cursor_turn_id": null,
+    "turns": [
+      {
+        "id": "turn_9a385d36552a",
+        "status": "completed",
+        "created_at": "2026-09-19T01:34:07.816290+00:00",
+        "user_message": null,
+        "assistant_message": {
+          "text": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。",
+          "created_at": "2026-09-19T01:34:08.134589+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T01:34:07.930274+00:00",
+            "payload": {
+              "node_id": "1",
+              "node_name": "受付",
+              "previous_node_id": null,
+              "previous_node_name": null,
+              "allow_interrupt": false
+            }
+          }
+        ],
+        "usage": {
+          "llm": {},
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 0
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_9a385d36552a",
+          "current_node_id": "1",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "ご注文内容"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_a01cb00b5127",
+        "status": "completed",
+        "created_at": "2026-09-19T01:34:08.207114+00:00",
+        "user_message": {
+          "text": "こんにちは、注文をお願いします",
+          "created_at": "2026-09-19T01:34:08.207114+00:00"
+        },
+        "assistant_message": {
+          "text": "ご注文ですね、ありがとうございます。  \n本日は、和歌山産デコポン、山梨産桃、熊本産スイカ、いちごをお取り扱いしております。どちらをいくつご希望でしょうか。",
+          "created_at": "2026-09-19T01:34:10.696980+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T01:34:09.104819+00:00",
+            "payload": {
+              "node_id": "2",
+              "node_name": "ご注文内容",
+              "previous_node_id": "1",
+              "previous_node_name": "受付",
+              "allow_interrupt": true
+            }
+          },
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T01:34:09.106331+00:00",
+            "payload": {
+              "function_name": "move_to_order",
+              "tool_call_id": "call_mvqOkzIarFTRL7s5pbpyqWF3",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T01:34:09.111711+00:00",
+            "payload": {
+              "function_name": "move_to_order",
+              "tool_call_id": "call_mvqOkzIarFTRL7s5pbpyqWF3",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#632|||gpt-5.5": {
+              "prompt_tokens": 8204,
+              "completion_tokens": 69,
+              "total_tokens": 8273,
+              "cache_read_input_tokens": 0,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_a01cb00b5127",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_mvqOkzIarFTRL7s5pbpyqWF3",
+                  "function": {
+                    "name": "move_to_order",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_mvqOkzIarFTRL7s5pbpyqWF3"
+            },
+            {
+              "role": "assistant",
+              "content": "ご注文ですね、ありがとうございます。  \n本日は、和歌山産デコポン、山梨産桃、熊本産スイカ、いちごをお取り扱いしております。どちらをいくつご希望でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "ご注文内容"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_ba950f99d4ca",
+        "status": "completed",
+        "created_at": "2026-09-19T01:34:10.773368+00:00",
+        "user_message": {
+          "text": "みかんを1箱お願いします",
+          "created_at": "2026-09-19T01:34:10.773368+00:00"
+        },
+        "assistant_message": {
+          "text": "恐れ入ります、みかんとしては現在お取り扱いがございません。近いものですと、和歌山産デコポンが一箱、約二キロで、税込みせんきゅうひゃくきゅうじゅうえんでございます。デコポン一箱でよろしいでしょうか。",
+          "created_at": "2026-09-19T01:34:12.661970+00:00"
+        },
+        "events": [],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#633|||gpt-5.5": {
+              "prompt_tokens": 4378,
+              "completion_tokens": 81,
+              "total_tokens": 4459,
+              "cache_read_input_tokens": 3712,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_ba950f99d4ca",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_mvqOkzIarFTRL7s5pbpyqWF3",
+                  "function": {
+                    "name": "move_to_order",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_mvqOkzIarFTRL7s5pbpyqWF3"
+            },
+            {
+              "role": "assistant",
+              "content": "ご注文ですね、ありがとうございます。  \n本日は、和歌山産デコポン、山梨産桃、熊本産スイカ、いちごをお取り扱いしております。どちらをいくつご希望でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "みかんを1箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "content": "恐れ入ります、みかんとしては現在お取り扱いがございません。近いものですと、和歌山産デコポンが一箱、約二キロで、税込みせんきゅうひゃくきゅうじゅうえんでございます。デコポン一箱でよろしいでしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "ご注文内容"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_c606d26428b1",
+        "status": "completed",
+        "created_at": "2026-09-19T01:34:12.740627+00:00",
+        "user_message": {
+          "text": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です",
+          "created_at": "2026-09-19T01:34:12.740627+00:00"
+        },
+        "assistant_message": {
+          "text": "ありがとうございます。先にお品物を確認させてください。  \n和歌山産デコポン一箱でよろしいでしょうか。",
+          "created_at": "2026-09-19T01:34:14.072965+00:00"
+        },
+        "events": [],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#634|||gpt-5.5": {
+              "prompt_tokens": 4499,
+              "completion_tokens": 35,
+              "total_tokens": 4534,
+              "cache_read_input_tokens": 3712,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 1
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_c606d26428b1",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_mvqOkzIarFTRL7s5pbpyqWF3",
+                  "function": {
+                    "name": "move_to_order",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_mvqOkzIarFTRL7s5pbpyqWF3"
+            },
+            {
+              "role": "assistant",
+              "content": "ご注文ですね、ありがとうございます。  \n本日は、和歌山産デコポン、山梨産桃、熊本産スイカ、いちごをお取り扱いしております。どちらをいくつご希望でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "みかんを1箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "content": "恐れ入ります、みかんとしては現在お取り扱いがございません。近いものですと、和歌山産デコポンが一箱、約二キロで、税込みせんきゅうひゃくきゅうじゅうえんでございます。デコポン一箱でよろしいでしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です"
+            },
+            {
+              "role": "assistant",
+              "content": "ありがとうございます。先にお品物を確認させてください。  \n和歌山産デコポン一箱でよろしいでしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "ご注文内容"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_253c721187b8",
+        "status": "completed",
+        "created_at": "2026-09-19T01:34:14.155298+00:00",
+        "user_message": {
+          "text": "はい、それでお願いします。以上です、ありがとうございました",
+          "created_at": "2026-09-19T01:34:14.155298+00:00"
+        },
+        "assistant_message": {
+          "text": "ただいま在庫をお調べいたしますので、少々お待ちくださいませ。\n\n申し訳ございません、ただいま在庫確認がうまくできませんでした。ご注文を進めるため確認いたしますので、少々お待ちいただけますでしょうか。",
+          "created_at": "2026-09-19T01:34:16.849355+00:00"
+        },
+        "events": [
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T01:34:15.288358+00:00",
+            "payload": {
+              "function_name": "check_stock",
+              "tool_call_id": "call_wqRcssmqvAqNdAz7vZcPFd0x",
+              "arguments": {
+                "product": "dekopon",
+                "quantity": 1
+              }
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T01:34:15.302568+00:00",
+            "payload": {
+              "function_name": "check_stock",
+              "tool_call_id": "call_wqRcssmqvAqNdAz7vZcPFd0x",
+              "result": {
+                "status": "error",
+                "error": "Request failed: [Errno -2] Name or service not known"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#635|||gpt-5.5": {
+              "prompt_tokens": 9159,
+              "completion_tokens": 69,
+              "total_tokens": 9228,
+              "cache_read_input_tokens": 7424,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 3
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_253c721187b8",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_mvqOkzIarFTRL7s5pbpyqWF3",
+                  "function": {
+                    "name": "move_to_order",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_mvqOkzIarFTRL7s5pbpyqWF3"
+            },
+            {
+              "role": "assistant",
+              "content": "ご注文ですね、ありがとうございます。  \n本日は、和歌山産デコポン、山梨産桃、熊本産スイカ、いちごをお取り扱いしております。どちらをいくつご希望でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "みかんを1箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "content": "恐れ入ります、みかんとしては現在お取り扱いがございません。近いものですと、和歌山産デコポンが一箱、約二キロで、税込みせんきゅうひゃくきゅうじゅうえんでございます。デコポン一箱でよろしいでしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です"
+            },
+            {
+              "role": "assistant",
+              "content": "ありがとうございます。先にお品物を確認させてください。  \n和歌山産デコポン一箱でよろしいでしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "はい、それでお願いします。以上です、ありがとうございました"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_wqRcssmqvAqNdAz7vZcPFd0x",
+                  "function": {
+                    "name": "check_stock",
+                    "arguments": "{\"product\": \"dekopon\", \"quantity\": 1}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"error\", \"error\": \"Request failed: [Errno -2] Name or service not known\"}",
+              "tool_call_id": "call_wqRcssmqvAqNdAz7vZcPFd0x"
+            },
+            {
+              "role": "assistant",
+              "content": "申し訳ございません、ただいま在庫確認がうまくできませんでした。ご注文を進めるため確認いたしますので、少々お待ちいただけますでしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "ご注文内容"
+            ]
+          },
+          "tool_state": {}
+        }
+      }
+    ],
+    "discarded_future": [],
+    "simulator": {
+      "enabled": false,
+      "config": {}
+    }
+  },
+  "checkpoint": {
+    "version": 1,
+    "anchor_turn_id": "turn_253c721187b8",
+    "current_node_id": "2",
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "こんにちは、注文をお願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_mvqOkzIarFTRL7s5pbpyqWF3",
+            "function": {
+              "name": "move_to_order",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_mvqOkzIarFTRL7s5pbpyqWF3"
+      },
+      {
+        "role": "assistant",
+        "content": "ご注文ですね、ありがとうございます。  \n本日は、和歌山産デコポン、山梨産桃、熊本産スイカ、いちごをお取り扱いしております。どちらをいくつご希望でしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "みかんを1箱お願いします"
+      },
+      {
+        "role": "assistant",
+        "content": "恐れ入ります、みかんとしては現在お取り扱いがございません。近いものですと、和歌山産デコポンが一箱、約二キロで、税込みせんきゅうひゃくきゅうじゅうえんでございます。デコポン一箱でよろしいでしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "名前は田中花子、電話は090-1234-5678、住所は熊本市中央区水前寺1-1-1です"
+      },
+      {
+        "role": "assistant",
+        "content": "ありがとうございます。先にお品物を確認させてください。  \n和歌山産デコポン一箱でよろしいでしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "はい、それでお願いします。以上です、ありがとうございました"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_wqRcssmqvAqNdAz7vZcPFd0x",
+            "function": {
+              "name": "check_stock",
+              "arguments": "{\"product\": \"dekopon\", \"quantity\": 1}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"error\", \"error\": \"Request failed: [Errno -2] Name or service not known\"}",
+        "tool_call_id": "call_wqRcssmqvAqNdAz7vZcPFd0x"
+      },
+      {
+        "role": "assistant",
+        "content": "申し訳ございません、ただいま在庫確認がうまくできませんでした。ご注文を進めるため確認いたしますので、少々お待ちいただけますでしょうか。"
+      }
+    ],
+    "gathered_context": {
+      "nodes_visited": [
+        "受付",
+        "ご注文内容"
+      ]
+    },
+    "tool_state": {}
+  },
+  "created_at": "2026-09-19T01:34:07.811859Z",
+  "updated_at": "2026-09-19T01:34:16.852928Z"
+}

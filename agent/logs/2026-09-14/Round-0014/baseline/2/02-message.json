@@ -1,0 +1,332 @@
+{
+  "workflow_run_id": 776,
+  "workflow_id": 2,
+  "name": "R0014-baseline-2",
+  "mode": "textchat",
+  "state": "running",
+  "is_completed": false,
+  "revision": 6,
+  "initial_context": {
+    "runtime_configuration": {
+      "llm_provider": "openai",
+      "llm_model": "gpt-5.5"
+    }
+  },
+  "gathered_context": {
+    "nodes_visited": [
+      "受付",
+      "商品と数量"
+    ]
+  },
+  "annotations": {
+    "tester": {
+      "source": "workflow_editor",
+      "modality": "text"
+    }
+  },
+  "session_data": {
+    "version": 1,
+    "status": "idle",
+    "cursor_turn_id": null,
+    "turns": [
+      {
+        "id": "turn_cd717ce5bc9c",
+        "status": "completed",
+        "created_at": "2026-09-19T01:33:08.627268+00:00",
+        "user_message": null,
+        "assistant_message": {
+          "text": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。",
+          "created_at": "2026-09-19T01:33:08.953969+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T01:33:08.749191+00:00",
+            "payload": {
+              "node_id": "1",
+              "node_name": "受付",
+              "previous_node_id": null,
+              "previous_node_name": null,
+              "allow_interrupt": false
+            }
+          }
+        ],
+        "usage": {
+          "llm": {},
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 0
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_cd717ce5bc9c",
+          "current_node_id": "1",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_eb175965a5f2",
+        "status": "completed",
+        "created_at": "2026-09-19T01:33:09.034700+00:00",
+        "user_message": {
+          "text": "こんにちは、注文をお願いします",
+          "created_at": "2026-09-19T01:33:09.034700+00:00"
+        },
+        "assistant_message": {
+          "text": "おでこちゃんですね。ありがとうございます。おでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。お一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。おでこちゃんは、なんばこ、ご希望でしょうか？",
+          "created_at": "2026-09-19T01:33:13.507445+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T01:33:11.471067+00:00",
+            "payload": {
+              "node_id": "2",
+              "node_name": "商品と数量",
+              "previous_node_id": "1",
+              "previous_node_name": "受付",
+              "allow_interrupt": false
+            }
+          },
+          {
+            "type": "tool_call_started",
+            "created_at": "2026-09-19T01:33:11.472168+00:00",
+            "payload": {
+              "function_name": "move_to_product",
+              "tool_call_id": "call_gyV03DaWuqqjdVjQ8L6GD38n",
+              "arguments": {}
+            }
+          },
+          {
+            "type": "tool_call_result",
+            "created_at": "2026-09-19T01:33:11.472217+00:00",
+            "payload": {
+              "function_name": "move_to_product",
+              "tool_call_id": "call_gyV03DaWuqqjdVjQ8L6GD38n",
+              "result": {
+                "status": "done"
+              }
+            }
+          }
+        ],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#612|||gpt-5.5": {
+              "prompt_tokens": 20106,
+              "completion_tokens": 99,
+              "total_tokens": 20205,
+              "cache_read_input_tokens": 6784,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 4
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_eb175965a5f2",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_gyV03DaWuqqjdVjQ8L6GD38n",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_gyV03DaWuqqjdVjQ8L6GD38n"
+            },
+            {
+              "role": "assistant",
+              "content": "おでこちゃんですね。ありがとうございます。おでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。お一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。おでこちゃんは、なんばこ、ご希望でしょうか？"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量"
+            ]
+          },
+          "tool_state": {}
+        }
+      },
+      {
+        "id": "turn_d9296008f143",
+        "status": "completed",
+        "created_at": "2026-09-19T01:33:13.592227+00:00",
+        "user_message": {
+          "text": "おでこちゃんを1箱お願いします",
+          "created_at": "2026-09-19T01:33:13.592227+00:00"
+        },
+        "assistant_message": {
+          "text": "ひとはこの場合は、送料が千百円かかりますが、よろしいでしょうか。",
+          "created_at": "2026-09-19T01:33:15.229851+00:00"
+        },
+        "events": [],
+        "usage": {
+          "llm": {
+            "OpenAILLMService#613|||gpt-5.5": {
+              "prompt_tokens": 10386,
+              "completion_tokens": 25,
+              "total_tokens": 10411,
+              "cache_read_input_tokens": 9856,
+              "cache_creation_input_tokens": null,
+              "reasoning_tokens": 0,
+              "input_audio_tokens": null,
+              "output_audio_tokens": null,
+              "cache_read_input_audio_tokens": null
+            }
+          },
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 2
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_d9296008f143",
+          "current_node_id": "2",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+            },
+            {
+              "role": "user",
+              "content": "こんにちは、注文をお願いします"
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_gyV03DaWuqqjdVjQ8L6GD38n",
+                  "function": {
+                    "name": "move_to_product",
+                    "arguments": "{}"
+                  },
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "content": "{\"status\": \"done\"}",
+              "tool_call_id": "call_gyV03DaWuqqjdVjQ8L6GD38n"
+            },
+            {
+              "role": "assistant",
+              "content": "おでこちゃんですね。ありがとうございます。おでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。お一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。おでこちゃんは、なんばこ、ご希望でしょうか？"
+            },
+            {
+              "role": "user",
+              "content": "おでこちゃんを1箱お願いします"
+            },
+            {
+              "role": "assistant",
+              "content": "ひとはこの場合は、送料が千百円かかりますが、よろしいでしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付",
+              "商品と数量"
+            ]
+          },
+          "tool_state": {}
+        }
+      }
+    ],
+    "discarded_future": [],
+    "simulator": {
+      "enabled": false,
+      "config": {}
+    }
+  },
+  "checkpoint": {
+    "version": 1,
+    "anchor_turn_id": "turn_d9296008f143",
+    "current_node_id": "2",
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "ご来店ありがとうございます。おいしさつなぐ、おおしまやうけつけ、AIアシスタントのあおいでございます。ほんじつはおでこちゃんのご注文でしょうか。"
+      },
+      {
+        "role": "user",
+        "content": "こんにちは、注文をお願いします"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_gyV03DaWuqqjdVjQ8L6GD38n",
+            "function": {
+              "name": "move_to_product",
+              "arguments": "{}"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"status\": \"done\"}",
+        "tool_call_id": "call_gyV03DaWuqqjdVjQ8L6GD38n"
+      },
+      {
+        "role": "assistant",
+        "content": "おでこちゃんですね。ありがとうございます。おでこちゃんは、2キロになるよう大小混合で、6玉から11玉の範囲内で、お入れしております。お一箱1,990円、2箱以上で送料無料でございます。お一人様6箱までお受けできます。おでこちゃんは、なんばこ、ご希望でしょうか？"
+      },
+      {
+        "role": "user",
+        "content": "おでこちゃんを1箱お願いします"
+      },
+      {
+        "role": "assistant",
+        "content": "ひとはこの場合は、送料が千百円かかりますが、よろしいでしょうか。"
+      }
+    ],
+    "gathered_context": {
+      "nodes_visited": [
+        "受付",
+        "商品と数量"
+      ]
+    },
+    "tool_state": {}
+  },
+  "created_at": "2026-09-19T01:33:08.623333Z",
+  "updated_at": "2026-09-19T01:33:15.235060Z"
+}

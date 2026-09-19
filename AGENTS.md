@@ -64,6 +64,16 @@ value of `unknown` means the image was built by a bare `docker build` rather tha
 `make build-api`; a `-dirty` suffix means the working tree had uncommitted changes,
 so the commit alone does not describe the image.
 
+# Deliberate divergences from upstream defaults
+
+Settings where the fork ships a different default from upstream's. Each one changes behaviour for
+every workflow that never touched the field, so a rebase must re-decide it rather than silently
+take upstream's value back.
+
+| Setting | Upstream | Ours | Since | Why |
+|---|---|---|---|---|
+| ElevenLabs `stability` — `api/services/configuration/registry.py`, applied in `api/services/pipecat/service_factory.py` | `0.8`, hardcoded on the WebSocket path | a configurable field, `default=1.0` | Round 0007 | Eleven v3 honours three discrete values, and the deployed agents were tuned by ear at 1.0. Re-confirmed in Round 0014: going back to 0.8 would change the voice of every agent tuned since Round 0007, so non-v3 models run steadier here than on an upstream deployment. |
+
 # Agent Log Mechanism
 
 This fork tracks its own bug-fixing and feature-enhancement work using a
@@ -155,11 +165,15 @@ When asked to commit a round without additional instructions:
 ### The `pipecat` submodule
 
 We carry patches to pipecat, so `.gitmodules` points at **our fork**,
-`git@github.com:deepera/pipecat.git`, on branch `shuwa-0.0.8` — the branch is named
-after the dograh-shuwa version whose round last changed pipecat, and a round that
-changes pipecat again renames it to its own version (local and remote). Inside the
-submodule, `origin` is the fork (fetch and push) and `upstream` is the read-only
-`dograh-hq` repository that bumps come from:
+`git@github.com:deepera/pipecat.git`, on branch `shuwa-main`. The name is **stable**: it does
+not change when the patches are rebased onto a new upstream pipecat. What identifies the
+pipecat a build used is the SHA the superproject records, reported as `PIPECAT_COMMIT` on the
+Platform Settings page — not the branch name. (Before Round 0014 the branch was renamed to the
+dograh-shuwa version of every round that touched pipecat; `shuwa-0.0.8` was the last of those.)
+Each rebase leaves its predecessor behind as `archive/pre-rebase-round-NNNN`, locally and on the
+fork, and those refs are **never deleted**: already-pushed superproject commits reach their
+pipecat SHA only through them. Inside the submodule, `origin` is the fork (fetch and push) and
+`upstream` is the read-only `dograh-hq` repository that bumps come from:
 
 ```bash
 git -C pipecat remote add upstream https://github.com/dograh-hq/pipecat.git

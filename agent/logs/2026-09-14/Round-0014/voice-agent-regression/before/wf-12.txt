@@ -1,0 +1,6 @@
+==> chat   environment: test   (http://127.0.0.1:8000/api/v1)
+  warning: workflow 12 has an unpublished draft — text chat runs the draft, the phone runs the published version
+A: お電話ありがとうございます。ご案内窓口です。ご用件をお聞かせください。
+U: こんにちは、よろしくお願いします
+A: こんにちは。よろしくお願いいたします。本日はどのようなご用件でしょうか。
+# run 772, 2 turns, state completed

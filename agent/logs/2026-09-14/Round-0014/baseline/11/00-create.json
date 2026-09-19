@@ -1,0 +1,103 @@
+{
+  "workflow_run_id": 780,
+  "workflow_id": 11,
+  "name": "R0014-baseline-11",
+  "mode": "textchat",
+  "state": "running",
+  "is_completed": false,
+  "revision": 2,
+  "initial_context": {
+    "runtime_configuration": {
+      "llm_provider": "openai",
+      "llm_model": "gpt-5.5"
+    }
+  },
+  "gathered_context": {
+    "nodes_visited": [
+      "受付"
+    ]
+  },
+  "annotations": {
+    "tester": {
+      "source": "workflow_editor",
+      "modality": "text"
+    }
+  },
+  "session_data": {
+    "version": 1,
+    "status": "idle",
+    "cursor_turn_id": null,
+    "turns": [
+      {
+        "id": "turn_9a385d36552a",
+        "status": "completed",
+        "created_at": "2026-09-19T01:34:07.816290+00:00",
+        "user_message": null,
+        "assistant_message": {
+          "text": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。",
+          "created_at": "2026-09-19T01:34:08.134589+00:00"
+        },
+        "events": [
+          {
+            "type": "node_transition",
+            "created_at": "2026-09-19T01:34:07.930274+00:00",
+            "payload": {
+              "node_id": "1",
+              "node_name": "受付",
+              "previous_node_id": null,
+              "previous_node_name": null,
+              "allow_interrupt": false
+            }
+          }
+        ],
+        "usage": {
+          "llm": {},
+          "tts": {},
+          "stt": {},
+          "call_duration_seconds": 0
+        },
+        "checkpoint_after_turn": {
+          "version": 1,
+          "anchor_turn_id": "turn_9a385d36552a",
+          "current_node_id": "1",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+            }
+          ],
+          "gathered_context": {
+            "nodes_visited": [
+              "受付"
+            ]
+          },
+          "tool_state": {}
+        }
+      }
+    ],
+    "discarded_future": [],
+    "simulator": {
+      "enabled": false,
+      "config": {}
+    }
+  },
+  "checkpoint": {
+    "version": 1,
+    "anchor_turn_id": "turn_9a385d36552a",
+    "current_node_id": "1",
+    "messages": [
+      {
+        "role": "assistant",
+        "content": "お電話ありがとうございます。fruits garden、AIアシスタントのこころでございます。本日はご注文のお電話でしょうか。"
+      }
+    ],
+    "gathered_context": {
+      "nodes_visited": [
+        "受付"
+      ]
+    },
+    "tool_state": {}
+  },
+  "created_at": "2026-09-19T01:34:07.811859Z",
+  "updated_at": "2026-09-19T01:34:08.137306Z"
+}

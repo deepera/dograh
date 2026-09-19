@@ -1243,7 +1243,10 @@ class ElevenlabsTTSConfiguration(BaseServiceConfiguration):
         description=(
             "Voice stability. Eleven v3 models honour three values — "
             "0.0 Creative, 0.5 Natural, 1.0 Robust — and snap to the nearest; "
-            "other models accept the full range."
+            "other models accept the full range. Upstream hardcodes 0.8 on the "
+            "ElevenLabs WebSocket path; this fork's default is 1.0, so a non-v3 "
+            "workflow that never opened this field runs steadier here than on an "
+            "upstream deployment (a deliberate divergence, see AGENTS.md)."
         ),
     )
     model: str = Field(
