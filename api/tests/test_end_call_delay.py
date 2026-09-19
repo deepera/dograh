@@ -20,6 +20,7 @@ from api.schemas.workflow_configurations import (
     MAX_END_CALL_DELAY_SECS,
     WorkflowConfigurationDefaults,
 )
+from api.services.workflow.call_ending import CallEndingPolicy
 from api.services.workflow.pipecat_engine import PipecatEngine
 from api.tests.pipecat_test_utils import stub_agent_runtime
 
@@ -36,8 +37,7 @@ def _bare_engine(delay: float, sample_rate: int | None):
     engine._audio_config = (
         SimpleNamespace(pipeline_sample_rate=sample_rate) if sample_rate else None
     )
-    engine._end_call_delay_secs = 0.0
-    engine.set_end_call_delay_secs(delay)
+    engine._call_ending_policy = CallEndingPolicy(grace_secs=delay)
     engine.map_disposition = lambda d: d
     engine.record_call_tags = lambda tags=(): None
     engine.perform_final_variable_extraction = AsyncMock()

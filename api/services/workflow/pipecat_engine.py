@@ -16,7 +16,6 @@ from pipecat.frames.frames import (
     BotStoppedSpeakingFrame,
     CancelFrame,
     EndFrame,
-    OutputAudioRawFrame,
     FunctionCallResultProperties,
     SpeechBoundaryFrame,
     UserIdleTimeoutUpdateFrame,
@@ -41,6 +40,7 @@ from api.services.pipecat.speech_playback import (
     SpeechPlayback,
     SpeechPlaybackTracker,
 )
+from api.services.workflow.call_ending import CallEndingPolicy
 from api.services.workflow.agent_runtime import AgentRuntime, new_visit_id
 from api.services.workflow.workflow_graph import Node, WorkflowGraph
 
@@ -243,11 +243,10 @@ class PipecatEngine:
 
         # Audio configuration (set via set_audio_config from _run_pipeline)
         self._audio_config = None
-        # Silence kept on the line after the last words, before the EndFrame
-        # (set via set_end_call_delay_secs from _run_pipeline; 0 = hang up at once).
-        self._end_call_delay_secs: float = 0.0
-        # Prompts a quiet caller gets before the call is ended (set from _run_pipeline).
-        self._user_idle_max_prompts: int = 1
+        # How the call ends: the grace silence after the last words and the prompts
+        # a quiet caller gets first (set via set_call_ending_policy from _run_pipeline;
+        # the unset policy hangs up at once and prompts once).
+        self._call_ending_policy = CallEndingPolicy()
 
         # Transport output processor for injecting audio directly into the
         # output, bypassing STT (set via set_transport_output from _run_pipeline)
@@ -1377,18 +1376,12 @@ class PipecatEngine:
         # below: cancel_all() above has already emptied the playback tracker's
         # output scopes, so note_output() mismarks nothing, _mute_pipeline gates
         # the caller's input only, and retire_agents returned without awaiting
-        # anything (no child agents on a single-agent call). Skipped when there
-        # is no audio (text chat) or the end is an abort.
-        if (
-            not abort_immediately
-            and self._end_call_delay_secs > 0
-            and self._audio_config is not None
-        ):
-            rate = self._audio_config.pipeline_sample_rate
-            silence = bytes(int(rate * 2 * self._end_call_delay_secs))  # PCM-16 mono
-            await self.call_worker.queue_frame(
-                OutputAudioRawFrame(audio=silence, sample_rate=rate, num_channels=1)
-            )
+        # anything (no child agents on a single-agent call). The policy skips it
+        # when there is no audio (text chat); an abort never waits.
+        if not abort_immediately:
+            silence = self._call_ending_policy.grace_silence_frame(self._audio_config)
+            if silence is not None:
+                await self.call_worker.queue_frame(silence)
 
         # No persist here. This used to write the gathered context before
         # queueing the frame, because the pipeline could be cancelled out from
@@ -1581,7 +1574,7 @@ class PipecatEngine:
         The handler tracks retry count and handles escalating prompts.
         """
         return engine_callbacks.create_user_idle_handler(
-            self, max_prompts=self._user_idle_max_prompts
+            self, max_prompts=self._call_ending_policy.max_idle_prompts
         )
 
     def create_max_duration_callback(self):
@@ -1915,13 +1908,9 @@ class PipecatEngine:
         """Set the audio configuration for the pipeline."""
         self._audio_config = audio_config
 
-    def set_end_call_delay_secs(self, secs: float) -> None:
-        """How long the line stays open, silent, after the agent's last words."""
-        self._end_call_delay_secs = max(0.0, float(secs or 0.0))
-
-    def set_user_idle_max_prompts(self, count: int) -> None:
-        """How many times a quiet caller is prompted before the call is ended."""
-        self._user_idle_max_prompts = max(1, int(count or 1))
+    def set_call_ending_policy(self, policy: CallEndingPolicy) -> None:
+        """How the call ends: the grace silence and the prompts a quiet caller gets."""
+        self._call_ending_policy = policy
 
     def set_transport_output(self, transport_output) -> None:
         """Set the transport output processor for direct audio playback.
