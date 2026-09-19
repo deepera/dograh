@@ -416,7 +416,7 @@ class PipecatEngine:
 
             # Once the call is ending nothing may move it again: a transition
             # now would replay its speech over the farewell.
-            if self._call_disposed:
+            if self.is_call_disposed():
                 logger.warning(f"Ignoring {name}: the call is already ending")
                 await function_call_params.result_callback(
                     {"status": "ignored", "reason": "the call is ending"},
@@ -1368,12 +1368,17 @@ class PipecatEngine:
         )
 
         # A graceful end waits a moment after the agent's last words. The wait
-        # is audio, not a sleep: a run of silence queued on the task travels the
-        # pipeline behind whatever the agent is still saying and is played out
-        # by the transport at real-time pace, so the EndFrame behind it arrives
-        # exactly that long after the speech ends -- a timer started here would
-        # run *during* the farewell and add nothing. Skipped when there is no
-        # audio (text chat) or the end is an abort.
+        # is audio, not a sleep: a run of silence queued on the call worker
+        # travels the pipeline behind whatever the agent is still saying and is
+        # played out by the transport at real-time pace, so the EndFrame behind
+        # it arrives exactly that long after the speech ends -- a timer started
+        # here would run *during* the farewell and add nothing. It belongs
+        # exactly here, between the frame_to_push assignment and the queueing
+        # below: cancel_all() above has already emptied the playback tracker's
+        # output scopes, so note_output() mismarks nothing, _mute_pipeline gates
+        # the caller's input only, and retire_agents returned without awaiting
+        # anything (no child agents on a single-agent call). Skipped when there
+        # is no audio (text chat) or the end is an abort.
         if (
             not abort_immediately
             and self._end_call_delay_secs > 0
@@ -1381,7 +1386,7 @@ class PipecatEngine:
         ):
             rate = self._audio_config.pipeline_sample_rate
             silence = bytes(int(rate * 2 * self._end_call_delay_secs))  # PCM-16 mono
-            await self.task.queue_frame(
+            await self.call_worker.queue_frame(
                 OutputAudioRawFrame(audio=silence, sample_rate=rate, num_channels=1)
             )
 

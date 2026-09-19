@@ -21,12 +21,15 @@ from api.schemas.workflow_configurations import (
     WorkflowConfigurationDefaults,
 )
 from api.services.workflow.pipecat_engine import PipecatEngine
+from api.tests.pipecat_test_utils import stub_agent_runtime
 
 
 def _bare_engine(delay: float, sample_rate: int | None):
     """An engine object with only what end_call_with_reason touches."""
     engine = PipecatEngine.__new__(PipecatEngine)
+    engine._shutdown_task = None                      # F-8: end_call_with_reason reads it first
     engine._call_disposed = False
+    engine.speech_playback = SimpleNamespace(cancel_all=lambda *a, **k: None)  # merged line 1273
     engine._mute_pipeline = False
     engine._gathered_context = {}
     engine._disposition_extraction_service = None
@@ -39,8 +42,10 @@ def _bare_engine(delay: float, sample_rate: int | None):
     engine.record_call_tags = lambda tags=(): None
     engine.perform_final_variable_extraction = AsyncMock()
     engine.refine_call_disposition = lambda *a, **k: None
+    engine.retire_agents = AsyncMock()                # merged line 1355
+    engine._active_agent = stub_agent_runtime()       # merged line 1361 reads active_agent.is_child
     queued = []
-    engine.task = SimpleNamespace(queue_frame=AsyncMock(side_effect=queued.append))
+    engine._call_worker = SimpleNamespace(queue_frame=AsyncMock(side_effect=queued.append))
     return engine, queued
 
 
